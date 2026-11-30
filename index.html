@@ -6,6 +6,15 @@
   <meta name="theme-color" content="#3158d5">
   <title>الدخاخني ستور | الإدارة المالية المتكاملة</title>
 
+  <!-- إعدادات أيقونة التطبيق وتشغيله بملء الشاشة على iOS و Android -->
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="الدخاخني ستور">
+
   <style>
     :root {
       --blue: #3158d5; --blue-hover: #2448bc; --page-color: #f3f6fc;
@@ -340,6 +349,33 @@
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
     .dot-green { background: var(--green); } .dot-red { background: var(--red); }
 
+    /* حاسبة الجرد والمطابقة السريعة */
+    .reconcile-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--soft);
+      border: 1px dashed var(--blue);
+      border-radius: 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.3fr;
+      gap: 12px;
+      align-items: end;
+    }
+    .reconcile-result {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 41px;
+    }
+    @media (max-width: 768px) {
+      .reconcile-box { grid-template-columns: 1fr; }
+    }
     .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 18px; }
     .branch-stat-card { padding: 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
     .branch-stat-title { font-size: 14px; font-weight: 700; color: var(--blue); display: flex; justify-content: space-between; }
@@ -418,6 +454,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- إشعار التحديثات الثابت على جنب الشاشة -->
@@ -570,7 +607,6 @@
         <button type="button" class="danger-soft" id="logoutBtn" style="width:100%;" data-i18n="logout" data-emoji="🚪">تسجيل خروج</button>
       </div>
     </aside>
-
     <!-- مساحة المحتوى -->
     <div class="main-area">
       <!-- الشريط العلوي مع زر مزامنة البيانات الفوري -->
@@ -646,6 +682,24 @@
             </div>
             <div class="balance-grid" id="balanceGrid"></div>
 
+            <!-- حاسبة الجرد والمطابقة السريعة -->
+            <div class="reconcile-box no-print">
+              <div>
+                <label for="reconcileAccount">🧮 اختر الخزنة أو البنك للمطابقة</label>
+                <select id="reconcileAccount"></select>
+              </div>
+              <div>
+                <label for="reconcileActualInput">💵 الجرد الفعلي (الرقم اللي معاك)</label>
+                <input type="number" step="0.01" id="reconcileActualInput" placeholder="اكتب المبلغ الفعلي هنا...">
+              </div>
+              <div>
+                <label>⚖️ الفرق (الفعلي - المسجل بالنظام)</label>
+                <div class="reconcile-result" id="reconcileResultBox">
+                  <span style="color:var(--muted);">اكتب المبلغ لحساب الفرق</span>
+                </div>
+              </div>
+            </div>
+
             <div id="openingEditor" hidden style="margin-top:16px;padding:16px;background:var(--soft);border:1px dashed var(--input-line);border-radius:14px;">
               <div class="form-grid" id="openingInputs"></div>
               <div style="display:flex;gap:10px;margin-top:14px;">
@@ -666,7 +720,7 @@
             <div class="panel-heading"><h2 data-i18n="addTxTitle" data-emoji="➕">إضافة حركة مالية (للمدير)</h2><span class="hint" data-i18n="addTxHint">تُضاف مؤكدة مباشرة</span></div>
             <form id="transactionForm">
               <div class="form-grid">
-                <label><span data-i18n="txTypeLabel">نوع الحركة</span><select id="type"><option value="income" data-i18n="typeIncome">🟢 إيراد</option><option value="expense" data-i18n="typeExpense">🔴 مصروف</option><option value="transfer" data-i18n="typeTransfer">🟣 تحويل نقدي</option></select></label>
+                <label><span data-i18n="txTypeLabel">نوع الحركة</span><select id="type"><option value="income" data-i18n="typeIncome">🟢 إيراد</option><option value="sale" data-i18n="typeSale">🛒 بيع</option><option value="expense" data-i18n="typeExpense">🔴 مصروف</option><option value="transfer" data-i18n="typeTransfer">🟣 تحويل نقدي</option></select></label>
                 <label><span data-i18n="amountLabel">المبلغ بالجنيه</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="1500" required></label>
                 <label><span data-i18n="dateCol">التاريخ</span><input id="date" type="date" required></label>
                 <label id="branchField"><span data-i18n="branchCol">الفرع</span><select id="branch"></select></label>
@@ -676,7 +730,7 @@
                 <label id="destinationField"><span data-i18n="destLabel">الوجهة</span><input id="destination" placeholder="..."></label>
                 <label id="transferFromField"><span data-i18n="fromAccLabel">من حساب</span><select id="transferFrom"></select></label>
                 <label id="transferToField"><span data-i18n="toAccLabel">إلى حساب</span><select id="transferTo"></select></label>
-                <label id="descriptionField"><span data-i18n="notesLabel">ملاحظات</span><input id="description" placeholder="..."></label>
+                <label id="descriptionField"><span data-i18n="notesLabel">ملاحظات (اختياري)</span><input id="description" placeholder="..."></label>
               </div>
               <div style="display:flex;gap:10px;margin-top:16px;">
                 <button class="primary" id="submitBtn" type="submit" data-i18n="submitTxBtn" data-emoji="➕">إضافة الحركة للشيت</button>
@@ -786,7 +840,7 @@
             <div class="filter-grid">
               <label><span data-i18n="branchCol">الفرع</span><select id="filterBranch"><option value="">الكل</option></select></label>
               <label><span data-i18n="shiftCol">الشيفت</span><input id="filterShift" type="text" placeholder="..."></label>
-              <label><span data-i18n="typeCol">النوع</span><select id="filterType"><option value="" data-i18n="allOption">الكل</option><option value="income" data-i18n="typeIncome">إيراد</option><option value="expense" data-i18n="typeExpense">مصروف</option><option value="transfer" data-i18n="typeTransfer">تحويل</option></select></label>
+              <label><span data-i18n="typeCol">النوع</span><select id="filterType"><option value="" data-i18n="allOption">الكل</option><option value="income" data-i18n="typeIncome">إيراد</option><option value="sale" data-i18n="typeSale">🛒 بيع</option><option value="expense" data-i18n="typeExpense">مصروف</option><option value="transfer" data-i18n="typeTransfer">تحويل</option></select></label>
               <label><span data-i18n="approvalFilterLabel">حالة الاستلام</span><select id="filterApproval"><option value="" data-i18n="allOption">الكل</option><option value="pending" data-i18n="pendingFilterOpt">⏳ بانتظار الاستلام فقط</option><option value="confirmed" data-i18n="confirmedFilterOpt">✅ المؤكدة فقط</option></select></label>
               <label><span data-i18n="fromDateLabel">من</span><input id="filterFrom" type="date"></label>
               <label><span data-i18n="toDateLabel">إلى</span><input id="filterTo" type="date"></label>
@@ -914,7 +968,7 @@
     // 📢 إعدادات إشعار التنبيهات والتحديثات (عدّل الرسالة هنا في أي وقت)
     // =========================================================================
     const SYSTEM_UPDATE = {
-      active: false, // اجعلها true لإظهار الإشعار، أو false لإخفائه تماماً
+      active: true, // اجعلها true لإظهار الإشعار، أو false لإخفائه تماماً
       version: "v1.1", // غيّر الرقم ده (مثلاً v1.2) كل مرة تكتب رسالة جديدة عشان تظهر للناس تاني
       title: "⚠️ تنبيه هام من الإدارة",
       message: "يوجد تعديل وصيانة في النظام خلال اليوم، ولتجنب أي مشاكل يرجى عدم الاعتماد على البرنامج بشكل كلي لحين الانتهاء."
@@ -1015,6 +1069,7 @@
         addTxHint: "تُضاف مؤكدة مباشرة",
         txTypeLabel: "نوع الحركة",
         typeIncome: "🟢 إيراد",
+        typeSale: "🛒 بيع",
         typeExpense: "🔴 مصروف",
         typeTransfer: "🟣 تحويل نقدي",
         amountLabel: "المبلغ بالجنيه",
@@ -1027,7 +1082,7 @@
         destLabel: "الوجهة",
         fromAccLabel: "من حساب",
         toAccLabel: "إلى حساب",
-        notesLabel: "ملاحظات",
+        notesLabel: "ملاحظات (اختياري)",
         submitTxBtn: "إضافة الحركة للشيت",
         saveEditBtn: "حفظ التعديل",
         filterTitle: "تصفية الحركات الشاملة",
@@ -1115,6 +1170,7 @@
         addTxHint: "Added as confirmed immediately",
         txTypeLabel: "Transaction Type",
         typeIncome: "🟢 Income",
+        typeSale: "🛒 Sale",
         typeExpense: "🔴 Expense",
         typeTransfer: "🟣 Cash Transfer",
         amountLabel: "Amount (EGP)",
@@ -1127,7 +1183,7 @@
         destLabel: "Destination",
         fromAccLabel: "From Account",
         toAccLabel: "To Account",
-        notesLabel: "Notes",
+        notesLabel: "Notes (Optional)",
         submitTxBtn: "Submit to Sheet",
         saveEditBtn: "Save Changes",
         filterTitle: "Filter All Transactions",
@@ -1477,6 +1533,7 @@
       fillSelect(document.getElementById("filterBranch"), branches, true);
       fillSelect(document.getElementById("brFilterBranch"), branches, true);
       fillSelect(document.getElementById("expFilterAcc"), incomeAccounts, true);
+      fillSelect(document.getElementById("reconcileAccount"), transferAccounts);
 
       const cbContainer = document.getElementById("branchCheckboxes");
       cbContainer.innerHTML = branches.map(function(b) { return '<label><input type="checkbox" value="' + b + '"> ' + b + '</label>'; }).join("");
@@ -1496,10 +1553,10 @@
     function updateSubmitLabel() { document.getElementById("submitBtn").textContent = t(editingId ? "saveEditBtn" : "submitTxBtn"); document.getElementById("cancelEdit").style.display = editingId ? "" : "none"; }
 
     function updateFields() {
-      const type = typeInput.value, isIncome = type === "income", isExpense = type === "expense", isTransfer = type === "transfer";
+      const type = typeInput.value, isIncome = type === "income", isSale = type === "sale", isExpense = type === "expense", isTransfer = type === "transfer";
       document.getElementById("branchField").style.display = isIncome ? "" : "none";
       document.getElementById("shiftField").style.display = isIncome ? "" : "none";
-      document.getElementById("accountField").style.display = isIncome || isExpense ? "" : "none";
+      document.getElementById("accountField").style.display = (isIncome || isSale || isExpense) ? "" : "none";
       document.getElementById("categoryField").style.display = isExpense ? "" : "none";
       document.getElementById("destinationField").style.display = isExpense ? "" : "none";
       document.getElementById("transferFromField").style.display = isTransfer ? "" : "none";
@@ -1508,13 +1565,17 @@
 
       document.getElementById("branch").required = isIncome;
       document.getElementById("shift").required = isIncome;
-      document.getElementById("account").required = isIncome || isExpense;
+      document.getElementById("account").required = (isIncome || isSale || isExpense);
       document.getElementById("category").required = isExpense;
       document.getElementById("destination").required = isExpense;
       document.getElementById("transferFrom").required = isTransfer;
       document.getElementById("transferTo").required = isTransfer;
+      document.getElementById("description").required = false;
 
-      if (isIncome || isExpense) fillSelect(document.getElementById("account"), incomeAccounts);
+      if (isIncome || isSale || isExpense) {
+        fillSelect(document.getElementById("account"), incomeAccounts);
+        if (isSale) setSelectValue(document.getElementById("account"), DAKH_SAFE);
+      }
       fillSelect(document.getElementById("transferFrom"), transferAccounts);
       fillSelect(document.getElementById("transferTo"), transferAccounts);
     }
@@ -1563,7 +1624,7 @@
         const tFrom = cleanAccountName(item.transferFrom);
         const tTo = cleanAccountName(item.transferTo);
 
-        if (item.type === "income" && (acc in runningBalances)) runningBalances[acc] += amt;
+        if ((item.type === "income" || item.type === "sale") && (acc in runningBalances)) runningBalances[acc] += amt;
         else if (item.type === "expense" && (acc in runningBalances)) {
           item.safeBalanceBefore = runningBalances[acc];
           runningBalances[acc] -= amt;
@@ -1586,7 +1647,7 @@
         const tFrom = cleanAccountName(e.transferFrom);
         const tTo = cleanAccountName(e.transferTo);
 
-        if (e.type === "income" && acc in balances) balances[acc] += amt;
+        if ((e.type === "income" || e.type === "sale") && acc in balances) balances[acc] += amt;
         else if (e.type === "expense" && acc in balances) balances[acc] -= amt;
         else if (e.type === "transfer") {
           if (tFrom in balances) balances[tFrom] -= amt;
@@ -1595,6 +1656,36 @@
       });
       return balances;
     }
+
+    function calculateReconcileDiff() {
+      const accSelect = document.getElementById("reconcileAccount");
+      const actualInp = document.getElementById("reconcileActualInput");
+      const resBox = document.getElementById("reconcileResultBox");
+      if (!accSelect || !actualInp || !resBox) return;
+
+      const selectedAcc = accSelect.value;
+      const balances = computeBalances();
+      const systemBal = parseCleanAmount(balances[selectedAcc] || 0);
+
+      if (actualInp.value.trim() === "") {
+        resBox.innerHTML = '<span style="color:var(--muted); font-size:12px;">رصيد النظام: ' + money(systemBal) + '</span>';
+        return;
+      }
+
+      const actualVal = parseCleanAmount(actualInp.value);
+      const diff = actualVal - systemBal;
+
+      if (Math.abs(diff) < 0.01) {
+        resBox.innerHTML = '<span class="green">✅ مطابق تماماً (0.00)</span>';
+      } else if (diff > 0) {
+        resBox.innerHTML = '<span class="green">📈 زيادة: +' + money(diff) + '</span>';
+      } else {
+        resBox.innerHTML = '<span class="red">📉 عجز: -' + money(Math.abs(diff)) + '</span>';
+      }
+    }
+
+    document.getElementById("reconcileAccount").addEventListener("change", calculateReconcileDiff);
+    document.getElementById("reconcileActualInput").addEventListener("input", calculateReconcileDiff);
 
     function renderAll() {
       if (!currentUser || currentUser.role !== "admin") return;
@@ -1620,6 +1711,9 @@
         '</div>';
       }).join("");
 
+      fillSelect(document.getElementById("reconcileAccount"), transferAccounts);
+      calculateReconcileDiff();
+
       let dakhInflow = parseCleanAmount(latestOpenings[DAKH_SAFE]);
       let dakhOutflow = 0;
       activeItems.filter(function(e) { return !isPendingStatus(e.status); }).forEach(function(item) {
@@ -1628,7 +1722,7 @@
         const tTo = cleanAccountName(item.transferTo);
         const tFrom = cleanAccountName(item.transferFrom);
 
-        if (item.type === "income" && acc === DAKH_SAFE) dakhInflow += amt;
+        if ((item.type === "income" || item.type === "sale") && acc === DAKH_SAFE) dakhInflow += amt;
         if (item.type === "expense" && acc === DAKH_SAFE) dakhOutflow += amt;
         if (item.type === "transfer") {
           if (tTo === DAKH_SAFE) dakhInflow += amt;
@@ -1800,11 +1894,11 @@
         else row.className = "row-confirmed";
 
         const creator = item.originalAddedBy || item.addedBy;
-        const typeLabel = item.type === "income" ? t("typeIncome") : item.type === "expense" ? t("typeExpense") : t("typeTransfer");
-        const tagClass = item.type === "income" ? "tag-income" : item.type === "expense" ? "tag-expense" : "tag-transfer";
+        const typeLabel = item.type === "income" ? t("typeIncome") : item.type === "sale" ? t("typeSale") : item.type === "expense" ? t("typeExpense") : t("typeTransfer");
+        const tagClass = (item.type === "income" || item.type === "sale") ? "tag-income" : item.type === "expense" ? "tag-expense" : "tag-transfer";
 
         let details = item.description || "—";
-        if (item.type === "income") details = [item.account, item.description].filter(Boolean).join(" - ");
+        if (item.type === "income" || item.type === "sale") details = [item.account, item.description].filter(Boolean).join(" - ");
         else if (item.type === "expense") details = [item.category, item.destination, item.account, item.description].filter(Boolean).join(" - ");
         else if (item.type === "transfer") details = item.transferFrom + " ➔ " + item.transferTo;
 
@@ -1844,7 +1938,7 @@
           editingId = item.id; typeInput.value = item.type; updateFields();
           document.getElementById("amount").value = parseCleanAmount(item.amount);
           document.getElementById("date").value = item.date ? item.date.toString().split(" ")[0] : todayString();
-          if (item.type === "income") { setSelectValue(document.getElementById("branch"), item.branch); document.getElementById("shift").value = item.shift; setSelectValue(document.getElementById("account"), cleanAccountName(item.account)); document.getElementById("description").value = item.description; }
+          if (item.type === "income" || item.type === "sale") { setSelectValue(document.getElementById("branch"), item.branch); document.getElementById("shift").value = item.shift; setSelectValue(document.getElementById("account"), cleanAccountName(item.account)); document.getElementById("description").value = item.description; }
           else if (item.type === "expense") { setSelectValue(document.getElementById("account"), cleanAccountName(item.account)); setSelectValue(document.getElementById("category"), item.category); document.getElementById("destination").value = item.destination || ""; document.getElementById("description").value = item.description; }
           else if (item.type === "transfer") { setSelectValue(document.getElementById("transferFrom"), cleanAccountName(item.transferFrom)); setSelectValue(document.getElementById("transferTo"), cleanAccountName(item.transferTo)); }
           updateSubmitLabel();
@@ -1880,7 +1974,8 @@
         const d = e.date ? e.date.toString().split(" ")[0] : "";
         let kind = "create";
         let cls = "";
-        let actionDesc = "إضافة حركة " + (e.type === "income" ? "إيراد" : e.type === "expense" ? "مصروف" : "تحويل") + " بقيمة " + money(e.amount);
+        const typeText = e.type === "income" ? "إيراد" : e.type === "sale" ? "بيع" : e.type === "expense" ? "مصروف" : "تحويل";
+        let actionDesc = "إضافة حركة " + typeText + " بقيمة " + money(e.amount);
 
         if (groupedById[e.id]) {
           const prev = groupedById[e.id];
@@ -1965,7 +2060,7 @@
         type: type, amount: amount, date: dateValue + " | " + nowTimeString(), addedBy: currentUser.username,
         branch: type === "income" ? document.getElementById("branch").value : "",
         shift: type === "income" ? document.getElementById("shift").value.trim() : "",
-        account: type === "income" || type === "expense" ? document.getElementById("account").value : "",
+        account: (type === "income" || type === "sale" || type === "expense") ? (document.getElementById("account").value || DAKH_SAFE) : "",
         category: type === "expense" ? document.getElementById("category").value : "",
         destination: type === "expense" ? document.getElementById("destination").value.trim() : "",
         transferFrom: type === "transfer" ? document.getElementById("transferFrom").value : "",
