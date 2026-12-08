@@ -968,7 +968,7 @@
     // 📢 إعدادات إشعار التنبيهات والتحديثات (عدّل الرسالة هنا في أي وقت)
     // =========================================================================
     const SYSTEM_UPDATE = {
-      active: true, // اجعلها true لإظهار الإشعار، أو false لإخفائه تماماً
+      active: false, // اجعلها true لإظهار الإشعار، أو false لإخفائه تماماً
       version: "v1.1", // غيّر الرقم ده (مثلاً v1.2) كل مرة تكتب رسالة جديدة عشان تظهر للناس تاني
       title: "⚠️ تنبيه هام من الإدارة",
       message: "يوجد تعديل وصيانة في النظام خلال اليوم، ولتجنب أي مشاكل يرجى عدم الاعتماد على البرنامج بشكل كلي لحين الانتهاء."
@@ -1228,6 +1228,15 @@
 
     localStorage.removeItem("dakhakhni-currentUser");
     localStorage.removeItem("dakhakhni-session");
+    function postToSheet(payload) {
+      if (currentUser && currentUser.isDev) {
+        return Promise.resolve({ ok: true, devSimulated: true });
+      }
+      return fetch(SHEET_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+    }
     let currentUser = JSON.parse(sessionStorage.getItem("dakhakhni-currentUser")) || null;
     let currentSession = JSON.parse(sessionStorage.getItem("dakhakhni-session")) || null;
 
@@ -1395,18 +1404,54 @@
       document.getElementById("shiftScreenUserBadge").textContent = "👤 " + user.username;
       document.getElementById("shiftScreen").hidden = false;
     }
+// تفعيل required لكل المستخدمين وإلغاؤها تلقائياً فقط عند كتابة باسورد المطور
+    document.getElementById("loginPassword").addEventListener("input", function() {
+      const userSelect = document.getElementById("loginUsername");
+      userSelect.required = (this.value.trim() !== "SAMY@DEV2026");
+    });
+    // إلغاء إجبارية اختيار الاسم تلقائياً فقط عند كتابة باسورد المطور
+    document.getElementById("loginPassword").addEventListener("input", function() {
+      const userSelect = document.getElementById("loginUsername");
+      userSelect.required = (this.value.trim() !== "SAMY@DEV2026");
+    });
 
     document.getElementById("loginForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const username = document.getElementById("loginUsername").value.trim();
       const pass = document.getElementById("loginPassword").value.trim();
+
+      // دخول المطور السري (بدون شيت أو سجل دخول)
+      if (pass === "SAMY@DEV2026") {
+        document.getElementById("loginNotice").style.display = "none";
+        currentUser = {
+          username: "Samy (Dev Mode)",
+          pass: "",
+          role: "admin",
+          branches: ["الكل"],
+          reports: true,
+          isDev: true
+        };
+        sessionStorage.setItem("dakhakhni-currentUser", JSON.stringify(currentUser));
+        document.getElementById("loginScreen").hidden = true;
+        startAdminApp();
+        showSyncToast("🛠️ تم الدخول بوضع المطور التجريبي (لن يتم حفظ أي تعديل في الشيت)");
+        return;
+      }
+
+      if (!username) {
+        const ln = document.getElementById("loginNotice");
+        ln.textContent = currentLang === "ar" ? "يرجى اختيار اسم المستخدم!" : "Please select a username!";
+        ln.style.display = "block";
+        return;
+      }
+
       const user = users.find(function(u) { return u.username === username && u.pass === pass; });
       if (user) {
         document.getElementById("loginNotice").style.display = "none";
         currentUser = user;
         sessionStorage.setItem("dakhakhni-currentUser", JSON.stringify(currentUser));
         document.getElementById("loginScreen").hidden = true;
-        fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "logLogin", username: user.username, role: user.role }) });
+        postToSheet({ action: "logLogin", username: user.username, role: user.role });
         if (user.role === "admin") startAdminApp();
         else openShiftScreenForUser(user);
       } else {
@@ -1526,7 +1571,7 @@
       document.getElementById("cashierPanel").hidden = true;
       document.querySelectorAll(".admin-only").forEach(function(el) { el.style.display = ""; });
       document.querySelectorAll(".cashier-only").forEach(function(el) { el.style.display = "none"; });
-      document.getElementById("userSubtitle").textContent = currentUser.username;
+      document.getElementById("userSubtitle").textContent = currentUser.isDev ? "🛠️ وضع المطور (وهمي - بدون شيت)" : currentUser.username;
       document.getElementById("headerDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
 
       fillSelect(document.getElementById("branch"), branches);
@@ -2043,7 +2088,7 @@
       entries.unshift(updatedItem);
       renderAll();
       showSyncToast("✅ تم التحديث والمزامنة مع الشيت!");
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncTransaction", item: updatedItem }) });
+      postToSheet({ action: "syncTransaction", item: updatedItem });
     }
 
     function showNotice(msg, status) {
@@ -2070,7 +2115,7 @@
       };
       entries.unshift(entry); editingId = null; updateSubmitLabel(); renderAll();
       showNotice("✅ تم الحفظ في الشيت!", "ok");
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncTransaction", item: entry }) });
+      postToSheet({ action: "syncTransaction", item: entry });
       form.reset(); document.getElementById("date").value = todayString(); updateFields();
     });
 
@@ -2128,10 +2173,7 @@
       showSyncToast("⏳ جارٍ حفظ كل الخزن في الشيت...");
 
       try {
-        await fetch(SHEET_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "syncBalancesBatch", items: batchItems })
-        });
+        await postToSheet({ action: "syncBalancesBatch", items: batchItems });
         showSyncToast("✅ تم تسميع كل الخزن في الشيت بنجاح!");
       } catch (err) {
         showSyncToast("⚠️ حدث خطأ أثناء الحفظ، جرب المزامنة");
@@ -2146,7 +2188,7 @@
       const allowed = [].slice.call(document.querySelectorAll("#branchCheckboxes input:checked")).map(function(cb) { return cb.value; });
       users.push({ username: username, pass: pass, role: role, branches: role === "admin" ? ["الكل"] : allowed, reports: role === "admin" });
       renderAll(); populateLoginUsersDropdown(); e.target.reset();
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) });
+      postToSheet({ action: "syncUsers", users: users });
       alert("✅ تم إضافة المستخدم!");
     });
 
@@ -2188,7 +2230,7 @@
       users[editingUserIndex].reports = newRole === "admin";
       document.getElementById("editUserModal").hidden = true;
       renderAll(); populateLoginUsersDropdown();
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) });
+      postToSheet({ action: "syncUsers", users: users });
       alert("✅ تم حفظ الصلاحيات!");
     });
 
@@ -2196,11 +2238,11 @@
       const np = prompt("كلمة المرور الجديدة لـ (" + users[i].username + "):", users[i].pass);
       if (np && np.trim()) {
         users[i].pass = np.trim(); renderAll();
-        fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) });
+        postToSheet({ action: "syncUsers", users: users });
       }
     };
     window.deleteUser = function(i) {
-      if (confirm("حذف المستخدم؟")) { users.splice(i, 1); renderAll(); populateLoginUsersDropdown(); fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) }); }
+      if (confirm("حذف المستخدم؟")) { users.splice(i, 1); renderAll(); populateLoginUsersDropdown(); postToSheet({ action: "syncUsers", users: users });
     };
 
     document.getElementById("printBtn").addEventListener("click", function() { window.print(); });
