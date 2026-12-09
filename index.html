@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="classic">
+<html lang="ar" dir="rtl" data-theme="pearl-gold">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -739,6 +739,28 @@
    -webkit-background-clip: text;
    -webkit-text-fill-color: transparent;
  }
+    /* ربط ألوان شاشة الدخول بالثيم النشط */
+    html[data-theme="pearl-gold"] #loginScreen,
+    html[data-theme="pearl-gold"] #shiftScreen {
+      background: radial-gradient(circle at 20% 20%, #3d2c14 0%, #1c1409 55%, #0d0904 100%);
+    }
+    html[data-theme="pearl-gold"] .orb-1 { background: linear-gradient(135deg, #d97706, #fbbf24); }
+    html[data-theme="pearl-gold"] .orb-2 { background: linear-gradient(135deg, #92400e, #f59e0b); }
+    html[data-theme="pearl-gold"] .btn-login-glow { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
+
+    html[data-theme="midnight-neon"] #loginScreen,
+    html[data-theme="midnight-neon"] #shiftScreen {
+      background: radial-gradient(circle at 20% 20%, #2e1065 0%, #13072e 55%, #060212 100%);
+    }
+    html[data-theme="midnight-neon"] .orb-1 { background: linear-gradient(135deg, #9333ea, #06b6d4); }
+    html[data-theme="midnight-neon"] .btn-login-glow { background: linear-gradient(135deg, #7e22ce 0%, #06b6d4 100%); }
+
+    html[data-theme="vip"] #loginScreen,
+    html[data-theme="vip"] #shiftScreen {
+      background: radial-gradient(circle at 20% 20%, #064e3b 0%, #022c22 55%, #01140f 100%);
+    }
+    html[data-theme="vip"] .orb-1 { background: linear-gradient(135deg, #059669, #f59e0b); }
+    html[data-theme="vip"] .btn-login-glow { background: linear-gradient(135deg, #047857 0%, #d97706 100%); }
   </style>
 </head>
 
@@ -2585,7 +2607,7 @@
     document.getElementById("pageColor").addEventListener("input", function(e) { root.style.setProperty("--page-color", e.target.value); localStorage.setItem("dakhakhni-page-color", e.target.value); });
     document.getElementById("resetColor").addEventListener("click", function() { root.style.removeProperty("--page-color"); localStorage.removeItem("dakhakhni-page-color"); });
 
-    const savedTheme = localStorage.getItem("dakhakhni-theme") || "classic";
+    const savedTheme = localStorage.getItem("dakhakhni-theme") || "pearl-gold";
     root.dataset.theme = savedTheme;
     const savedColor = localStorage.getItem("dakhakhni-page-color");
     if (savedColor) root.style.setProperty("--page-color", savedColor);
