@@ -113,29 +113,9 @@
       33% { border-radius: 65% 35% 45% 55% / 35% 30% 70% 65%; transform: translate(38px, -32px) rotate(15deg) scale(1.08); }
       66% { border-radius: 35% 65% 55% 45% / 60% 55% 45% 40%; transform: translate(-30px, 26px) rotate(-12deg) scale(0.95); }
     }
-    @keyframes promoPulseRing {
-      0% { transform: scale(0.85); opacity: 0.75; }
-      70% { transform: scale(1.45); opacity: 0; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-    @keyframes logoHeroEntrance {
-      0% { opacity: 0; transform: scale(0.6) translateY(30px) rotate(-6deg); filter: blur(10px); }
-      65% { opacity: 1; transform: scale(1.05) translateY(-4px) rotate(1deg); filter: blur(0); }
-      100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); filter: blur(0); }
-    }
     @keyframes logoFloat {
       0%, 100% { transform: translateY(0px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(6, 182, 212, 0.25); }
       50% { transform: translateY(-8px); box-shadow: 0 28px 56px rgba(37, 99, 235, 0.55), 0 0 0 9px rgba(56, 189, 248, 0.35); }
-    }
-    @keyframes promoSlideUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes promoScanLine {
-      0% { top: -10%; opacity: 0; }
-      20% { opacity: 0.65; }
-      80% { opacity: 0.65; }
-      100% { top: 110%; opacity: 0; }
     }
     @keyframes glassSheen {
       0% { transform: translateX(150%) skewX(-24deg); }
@@ -145,7 +125,6 @@
       from { opacity: 0; transform: translateY(24px) scale(0.95); filter: blur(6px); }
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
-    @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
     /* =========================================================================
        تأثير الظل والهالة المضيئة حول أي جزء تقف عليه بالماوس (Hover Aura)
@@ -244,7 +223,7 @@
     }
 
     /* =========================================================================
-       شاشة البرومو الافتتاحية بالفيديو والانيميشن + شاشات الدخول
+       شاشة البرومو الافتتاحية (5 ثواني متوافقة مع iOS) + شاشات الدخول
        ========================================================================= */
     .overlay-screen {
       position: fixed; inset: 0; z-index: 2000;
@@ -254,16 +233,22 @@
     }
     .overlay-screen[hidden] { display: none !important; }
 
-    /* فيديو البرومو في الخلفية */
+    #splashScreen {
+      background: #f2f2f2 !important;
+      padding: 0;
+    }
     .promo-bg-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.32; pointer-events: none; z-index: 0;
-      filter: contrast(1.1) saturate(1.25);
+      object-fit: contain;
+      opacity: 1 !important; pointer-events: none; z-index: 2;
     }
-    .promo-vignette {
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at center, rgba(8, 14, 31, 0.35) 0%, rgba(3, 6, 15, 0.88) 100%);
-      pointer-events: none; z-index: 1;
+    .skip-promo-btn {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      z-index: 10; padding: 10px 24px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85); color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25); font-size: 13px; font-weight: 700;
+      cursor: pointer; backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .orb {
@@ -299,31 +284,13 @@
       animation: glassSheen 6s ease-in-out infinite;
     }
 
-    /* إطار اللوجو في البرومو مع حلقة نبض ضوئية وخط مسح سينمائي */
-    .promo-logo-stage {
-      position: relative; width: 126px; height: 136px; margin: 0 auto 20px;
-      display: grid; place-items: center;
-    }
-    .promo-pulse-ring {
-      position: absolute; inset: -6px; border-radius: 30px;
-      border: 2px solid rgba(56, 189, 248, 0.65);
-      animation: promoPulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-      pointer-events: none;
-    }
     .login-logo-ring {
       position: relative; width: 114px; height: 124px; margin: 0 auto 18px;
       border-radius: 26px; background: rgba(255, 255, 255, 0.97);
       padding: 8px; display: grid; place-items: center;
       border: 2px solid rgba(255, 255, 255, 0.8);
-      animation: logoHeroEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) both, logoFloat 4.5s ease-in-out 0.9s infinite;
+      animation: logoFloat 4.5s ease-in-out infinite;
       overflow: hidden;
-    }
-    .promo-logo-stage .login-logo-ring { margin: 0; }
-    .login-logo-ring::after {
-      content: ""; position: absolute; left: 0; right: 0; height: 18px;
-      background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.35), transparent);
-      animation: promoScanLine 3.4s ease-in-out infinite;
-      pointer-events: none;
     }
     .login-logo-ring img { width: 100%; height: 100%; object-fit: contain; }
 
@@ -333,28 +300,14 @@
       background: rgba(6, 182, 212, 0.18);
       border: 1px solid rgba(103, 232, 249, 0.45);
       color: #cffafe;
-      animation: promoSlideUp 0.6s ease 0.2s both;
     }
 
     .glass-login-box h1, .glass-login-box h2 {
       margin: 0 0 8px; font-size: 24px; font-weight: 700; color: #ffffff;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-      animation: promoSlideUp 0.6s ease 0.3s both;
     }
     .glass-login-box p.sub-glow {
       margin: 0 0 22px; font-size: 13px; color: #e0f2fe; line-height: 1.75;
-      animation: promoSlideUp 0.6s ease 0.4s both;
-    }
-
-    /* شرائط مميزات سريعة في البرومو */
-    .promo-features-strip {
-      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 18px; animation: promoSlideUp 0.6s ease 0.45s both;
-    }
-    .promo-chip {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #bae6fd;
     }
 
     .glass-form { display: flex; flex-direction: column; gap: 15px; text-align: start; }
@@ -392,8 +345,6 @@
       box-shadow: 0 18px 40px rgba(6, 182, 212, 0.65);
     }
 
-    .splash-bar { height: 4px; margin-top: 18px; overflow: hidden; background: rgba(255,255,255,0.18); border-radius: 6px; }
-    .splash-bar span { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #2563eb); transform-origin: right center; animation: fillBar 3.2s linear both; }
     .loader { width: 42px; height: 42px; border: 4px solid rgba(255,255,255,0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 16px; }
     .app-shell { display: none; min-height: 100vh; position: relative; z-index: 1; }
     .app-shell.active { display: flex; }
@@ -712,34 +663,12 @@
 
   <div class="sync-toast" id="syncToast"></div>
 
-  <!-- 1. شاشة البرومو الافتتاحية بالفيديو والانيميشن (Promo Intro Stage) -->
+  <!-- 1. شاشة البرومو الافتتاحية (5 ثواني متوافقة 100% مع iOS - promo.mp4.mp4) -->
   <div class="overlay-screen" id="splashScreen">
-    <!-- يدعم فيديو خلفية promo.mp4 إذا رفعته، ويعمل فوقه الانيميشن السينمائي تلقائياً -->
-    <video class="promo-bg-video" autoplay muted loop playsinline poster="logo.png?v=2">
-      <source src="promo.mp4" type="video/mp4">
+    <video id="introPromoVideo" class="promo-bg-video" autoplay muted playsinline webkit-playsinline preload="auto" poster="logo.png?v=2">
+      <source src="promo.mp4.mp4" type="video/mp4">
     </video>
-    <div class="promo-vignette"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <div class="glass-login-box hover-glow">
-      <div class="promo-logo-stage">
-        <div class="promo-pulse-ring"></div>
-        <div class="login-logo-ring"><img src="logo.png?v=2" alt="EL-DKHAKHNY"></div>
-      </div>
-      <span class="brand-pill">✨ EL-DKHAKHNY STORE • SINCE 2016</span>
-      <h2 data-i18n="splashWelcome">أهلاً بك في نظام الدخاخني ستور</h2>
-      <p class="sub-glow" data-i18n="splashDesc">نظام الإدارة المالية المتكامل للفروع والخزن ومتابعة الإيرادات والمصروفات لحظياً عبر السحابة.</p>
-      <div class="promo-features-strip">
-        <span class="promo-chip">🏦 جرد لحظي</span>
-        <span class="promo-chip">📊 تقارير فروع</span>
-        <span class="promo-chip">☁️ مزامنة سحابية</span>
-      </div>
-      <p style="font-size:13px; color:#e0f2fe; margin-bottom:14px;">✨ Powered by <strong>Samy Aziz</strong></p>
-      <button class="btn-login-glow" id="splashEnterBtn" type="button" onclick="enterSystemNow()" data-i18n="enterSystem">🚀 دخول النظام</button>
-      <div class="splash-bar"><span></span></div>
-    </div>
+    <button type="button" class="skip-promo-btn" onclick="enterSystemNow()">تخطي ⏭️</button>
   </div>
 
   <!-- 2. شاشة المزامنة -->
@@ -1545,7 +1474,11 @@
 
     function enterSystemNow() {
       const splash = document.getElementById("splashScreen");
-      if (splash) splash.hidden = true;
+      if (splash) {
+        splash.hidden = true;
+        const vid = document.getElementById("introPromoVideo");
+        if (vid) vid.pause();
+      }
 
       if (!dataLoaded) {
         document.getElementById("loadingScreen").hidden = false;
@@ -1563,7 +1496,23 @@
       }
     }
     window.enterSystemNow = enterSystemNow;
-    setTimeout(enterSystemNow, 3200);
+
+    // تسريع فيديو البرومو (promo.mp4.mp4) إلى 5 ثوانٍ والدخول تلقائياً (متوافق 100% مع iOS)
+    (function setupPromoVideo() {
+      const vid = document.getElementById("introPromoVideo");
+      if (!vid) {
+        setTimeout(enterSystemNow, 5000);
+        return;
+      }
+      vid.playbackRate = 1.8;
+      vid.addEventListener("loadedmetadata", function() {
+        vid.playbackRate = 1.8;
+      });
+      vid.play().catch(function() {});
+
+      vid.addEventListener("ended", enterSystemNow);
+      setTimeout(enterSystemNow, 5200);
+    })();
 
     async function fetchLatestFromSheet(isManual) {
       const syncBtn = document.getElementById("syncDataBtn");
@@ -1683,7 +1632,6 @@
       document.getElementById("shiftScreen").hidden = false;
     }
 
-    // إبقاء required لكل المستخدمين وإلغاؤها تلقائياً فقط عند كتابة باسورد المطور
     document.getElementById("loginPassword").addEventListener("input", function() {
       const userSelect = document.getElementById("loginUsername");
       userSelect.required = (this.value.trim() !== "SAMY@DEV2026");
@@ -1694,7 +1642,6 @@
       const username = document.getElementById("loginUsername").value.trim();
       const pass = document.getElementById("loginPassword").value.trim();
 
-      // دخول المطور السري (وضع تجريبي بدون شيت أو سجل دخول)
       if (pass === "SAMY@DEV2026") {
         document.getElementById("loginNotice").style.display = "none";
         currentUser = {
