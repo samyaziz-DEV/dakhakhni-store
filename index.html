@@ -15,52 +15,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="الدخاخني ستور">
-/* كبسولة Powered by Samy بتصميم Liquid Glass متحرك */
-    @keyframes devPillFloat {
-      0%, 100% { transform: translateY(0px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
-      50% { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65); }
-    }
-    @keyframes devPillShine {
-      0% { left: -120%; }
-      45%, 100% { left: 160%; }
-    }
-    .dev-glass-badge {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 20px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(56, 189, 248, 0.10) 100%);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-top-color: rgba(255, 255, 255, 0.6);
-      color: #e0f2fe;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      overflow: hidden;
-      animation: devPillFloat 3.6s ease-in-out infinite;
-    }
-    .dev-glass-badge::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transform: skewX(-25deg);
-      animation: devPillShine 4s ease-in-out infinite;
-    }
-    .dev-glass-badge strong {
-      background: linear-gradient(90deg, #ffffff, #67e8f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+
   <style>
     :root {
       --blue: #2563eb; --blue-hover: #1d4ed8; --accent-2: #06b6d4;
@@ -692,6 +647,52 @@
     @media (max-width: 520px) {
       .form-grid, .filter-grid, .filter-grid-4, .cashier-expense-row { grid-template-columns: 1fr; }
     }
+    /* كبسولة Powered by Samy بتصميم Liquid Glass متحرك */
+ @keyframes devPillFloat {
+   0%, 100% { transform: translateY(0px); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
+   50% { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65); }
+ }
+ @keyframes devPillShine {
+   0% { left: -120%; }
+   45%, 100% { left: 160%; }
+ }
+ .dev-glass-badge {
+   position: relative;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 6px;
+   margin-top: 20px;
+   padding: 8px 18px;
+   border-radius: 999px;
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(56, 189, 248, 0.10) 100%);
+   backdrop-filter: blur(16px) saturate(180%);
+   -webkit-backdrop-filter: blur(16px) saturate(180%);
+   border: 1px solid rgba(255, 255, 255, 0.32);
+   border-top-color: rgba(255, 255, 255, 0.6);
+   color: #e0f2fe;
+   font-size: 12px;
+   font-weight: 700;
+   letter-spacing: 0.4px;
+   overflow: hidden;
+   animation: devPillFloat 3.6s ease-in-out infinite;
+ }
+ .dev-glass-badge::after {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: -120%;
+   width: 60%;
+   height: 100%;
+   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+   transform: skewX(-25deg);
+   animation: devPillShine 4s ease-in-out infinite;
+ }
+ .dev-glass-badge strong {
+   background: linear-gradient(90deg, #ffffff, #67e8f9);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+ }
   </style>
 </head>
 
