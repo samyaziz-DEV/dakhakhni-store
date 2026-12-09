@@ -84,7 +84,53 @@
       --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
       --shadow-hover: 0 28px 58px rgba(0, 0, 0, 0.75), 0 0 28px rgba(245, 158, 11, 0.28);
     }
+/* 1. الذهبي اللؤلؤي (Gold & Pearl) */
+    html[data-theme="pearl-gold"] {
+      --blue: #b45309; --blue-hover: #92400e; --accent-2: #d97706;
+      --page-color: #faf7f2;
+      --sidebar-bg: rgba(28, 22, 16, 0.94);
+      --text: #1c1917; --muted: #57534e;
+      --line: rgba(214, 198, 175, 0.65);
+      --white: rgba(255, 253, 249, 0.84);
+      --soft: rgba(248, 243, 234, 0.74);
+      --hover: rgba(254, 243, 199, 0.65);
+      --glow-color: rgba(217, 119, 6, 0.18);
+      --glow-border: rgba(217, 119, 6, 0.55);
+      --blue-soft: rgba(180, 83, 9, 0.12);
+    }
 
+    /* 2. تيتانيوم آبل (Apple Frost) */
+    html[data-theme="apple-frost"] {
+      --blue: #0284c7; --blue-hover: #0369a1; --accent-2: #64748b;
+      --page-color: #eef2f6;
+      --sidebar-bg: rgba(15, 23, 42, 0.92);
+      --text: #0f172a; --muted: #475569;
+      --line: rgba(148, 163, 184, 0.45);
+      --white: rgba(255, 255, 255, 0.85);
+      --soft: rgba(241, 245, 249, 0.78);
+      --hover: rgba(226, 232, 240, 0.75);
+      --glow-color: rgba(2, 132, 199, 0.16);
+      --glow-border: rgba(14, 165, 233, 0.5);
+    }
+    /* 3. بنفسجي ليلي (Midnight Neon) */
+    html[data-theme="midnight-neon"] {
+      color-scheme: dark;
+      --blue: #a855f7; --blue-hover: #9333ea; --accent-2: #06b6d4;
+      --page-color: #070412; --sidebar-bg: rgba(6, 3, 18, 0.94);
+      --text: #f5f3ff; --muted: #c4b5fd; --line: rgba(168, 85, 247, 0.24);
+      --white: rgba(19, 12, 42, 0.74); --soft: rgba(14, 9, 32, 0.65);
+      --hover: rgba(34, 20, 72, 0.76); --input-bg: rgba(10, 6, 24, 0.88);
+      --input-line: rgba(168, 85, 247, 0.32); --label: #ddd6fe;
+      --btn-soft: rgba(30, 18, 64, 0.85); --btn-soft-text: #ede9fe;
+      --green: #34d399; --red: #fb7185; --purple: #c084fc;
+      --green-soft: rgba(16, 185, 129, 0.18); --red-soft: rgba(244, 63, 94, 0.18);
+      --purple-soft: rgba(168, 85, 247, 0.22); --blue-soft: rgba(168, 85, 247, 0.2);
+      --warn-bg: rgba(120, 53, 15, 0.45); --warn-text: #fde047;
+      --glow-color: rgba(168, 85, 247, 0.24); --glow-border: rgba(6, 182, 212, 0.6);
+      --glass-border: 1px solid rgba(168, 85, 247, 0.3);
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+      --shadow-hover: 0 28px 58px rgba(0, 0, 0, 0.78), 0 0 28px rgba(168, 85, 247, 0.3);
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; color: var(--text);
@@ -1255,6 +1301,9 @@
 
     const themes = [
       { id: "classic", emoji: "💎", ar: "كلاسيك (Electric Glass)", en: "Classic (Electric Glass)", sw: "linear-gradient(135deg, #2563eb, #06b6d4)" },
+      { id: "pearl-gold", emoji: "🏆", ar: "الذهبي اللؤلؤي", en: "Gold & Pearl", sw: "linear-gradient(135deg, #faf7f2, #d97706)" },
+      { id: "apple-frost", emoji: "🍏", ar: "تيتانيوم آبل", en: "Apple Frost", sw: "linear-gradient(135deg, #e2e8f0, #0284c7)" },
+      { id: "midnight-neon", emoji: "🔮", ar: "بنفسجي ليلي", en: "Midnight Neon", sw: "linear-gradient(135deg, #090514, #a855f7)" },
       { id: "vip", emoji: "👑", ar: "VIP ملكي", en: "VIP Royal", sw: "linear-gradient(135deg, #0d3b29, #f59e0b)" },
       { id: "ocean", emoji: "🌊", ar: "بحري", en: "Ocean", sw: "#0891b2" },
       { id: "sunset", emoji: "🌇", ar: "غروب", en: "Sunset", sw: "#ea580c" },
