@@ -3,85 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#3158d5">
+  <meta name="theme-color" content="#090d16">
   <title>الدخاخني ستور | الإدارة المالية المتكاملة</title>
 
   <!-- إعدادات أيقونة التطبيق وتشغيله بملء الشاشة على iOS و Android -->
   <link rel="apple-touch-icon" href="logo.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="logo.png?v=2">
-  <link rel="icon" type="image/png" href="logo.png?v=2">  
+  <link rel="icon" type="image/png" href="logo.png?v=2">
   <link rel="manifest" href="manifest.json">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="الدخاخني ستور">
 
   <style>
     :root {
-      --blue: #3158d5; --blue-hover: #2448bc; --page-color: #f3f6fc;
-      --sidebar-bg: #101b36; --sidebar-text: #dce4f7; --sidebar-hover: rgba(255,255,255,0.08);
-      --text: #162033; --muted: #6c7a93; --line: #e4e9f2;
-      --green: #10855a; --red: #d63f4c; --purple: #6f52c9;
-      --white: #ffffff; --soft: #f8faff; --hover: #f2f6ff;
-      --input-bg: #ffffff; --input-line: #d8e0ed; --label: #3f4b61;
-      --btn-soft: #ecf0f8; --btn-soft-text: #344056;
-      --green-soft: #e6f7f0; --red-soft: #ffecee; --purple-soft: #efeaff; --blue-soft: #e8efff;
-      --ok-text: #0f6b49; --err-text: #a7313b; --warn-bg: #fff4d8; --warn-text: #a36500;
-      --focus-ring: rgba(49, 88, 213, 0.16);
-      --shadow: 0 10px 28px rgba(16, 27, 54, 0.06), 0 2px 6px rgba(16, 27, 54, 0.04);
-      --shadow-hover: 0 16px 36px rgba(16, 27, 54, 0.11);
+      --blue: #2563eb; --blue-hover: #1d4ed8; --accent-2: #06b6d4;
+      --page-color: #eaf0f8;
+      --sidebar-bg: rgba(9, 14, 28, 0.90);
+      --sidebar-text: #e2e8f0; --sidebar-hover: rgba(37, 99, 235, 0.18);
+      --text: #0f172a; --muted: #475569; --line: rgba(203, 213, 225, 0.65);
+      --green: #059669; --red: #e11d48; --purple: #7c3aed;
+      --white: rgba(255, 255, 255, 0.78);
+      --soft: rgba(248, 250, 252, 0.68);
+      --hover: rgba(224, 242, 254, 0.72);
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --input-line: rgba(148, 163, 184, 0.5);
+      --label: #1e293b;
+      --btn-soft: rgba(241, 245, 249, 0.88);
+      --btn-soft-text: #1e293b;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --purple-soft: rgba(139, 92, 246, 0.14);
+      --blue-soft: rgba(37, 99, 235, 0.13);
+      --ok-text: #065f46; --err-text: #9f1239;
+      --warn-bg: rgba(254, 243, 199, 0.9); --warn-text: #92400e;
+      --focus-ring: rgba(37, 99, 235, 0.24);
+      --glow-color: rgba(37, 99, 235, 0.22);
+      --glow-border: rgba(6, 182, 212, 0.55);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 24px 48px -10px rgba(15, 23, 42, 0.18), 0 0 24px rgba(37, 99, 235, 0.18);
     }
 
-    html[data-theme="ocean"] { --blue: #0e7c9b; --blue-hover: #0a6580; --page-color: #eef8fb; --sidebar-bg: #072636; --blue-soft: #e0f3f8; }
-    html[data-theme="sunset"] { --blue: #e0592a; --blue-hover: #c2481c; --page-color: #fff6ef; --sidebar-bg: #2e1523; --blue-soft: #ffece3; }
-    html[data-theme="forest"] { --blue: #2f8f4e; --blue-hover: #247a40; --page-color: #f1f9f3; --sidebar-bg: #0e2618; --blue-soft: #e4f5e9; }
-    html[data-theme="rose"] { --blue: #c2447a; --blue-hover: #a63665; --page-color: #fff1f6; --sidebar-bg: #300f27; --blue-soft: #ffe4ee; }
+    html[data-theme="ocean"] { --blue: #0891b2; --blue-hover: #0e7490; --accent-2: #3b82f6; --page-color: #e0f2fe; --glow-color: rgba(8, 145, 178, 0.24); }
+    html[data-theme="sunset"] { --blue: #ea580c; --blue-hover: #c2410c; --accent-2: #db2777; --page-color: #fff1e6; --glow-color: rgba(234, 88, 12, 0.22); }
+    html[data-theme="forest"] { --blue: #059669; --blue-hover: #047857; --accent-2: #0ea5e9; --page-color: #e2f8ec; --glow-color: rgba(5, 150, 105, 0.22); }
+    html[data-theme="rose"] { --blue: #db2777; --blue-hover: #be185d; --accent-2: #7c3aed; --page-color: #fce7f3; --glow-color: rgba(219, 39, 119, 0.22); }
     html[data-theme="dark"] {
-      color-scheme: dark; --blue: #5b82ff; --blue-hover: #4a6fe8; --page-color: #0d1220;
-      --sidebar-bg: #080b14; --text: #e8ecf6; --muted: #94a0ba; --line: #232c45;
-      --white: #161e33; --soft: #12182b; --hover: #1d2640; --input-bg: #101626; --input-line: #2a3452;
-      --label: #b4bed6; --btn-soft: #222c4a; --btn-soft-text: #d6ddf0;
-      --green: #3ecf8e; --red: #ff6b75; --purple: #a78bfa;
-      --green-soft: #12392c; --red-soft: #3c1a22; --purple-soft: #2a2350; --blue-soft: #1d2a55;
-      --warn-bg: #3d3112; --warn-text: #ffc861;
+      color-scheme: dark; --blue: #38bdf8; --blue-hover: #0284c7; --accent-2: #818cf8;
+      --page-color: #060a14; --sidebar-bg: rgba(5, 8, 18, 0.92);
+      --text: #f1f5f9; --muted: #94a3b8; --line: rgba(255, 255, 255, 0.12);
+      --white: rgba(15, 23, 42, 0.72); --soft: rgba(11, 18, 34, 0.62);
+      --hover: rgba(30, 41, 69, 0.72); --input-bg: rgba(9, 14, 28, 0.85);
+      --input-line: rgba(148, 163, 184, 0.25); --label: #cbd5e1;
+      --btn-soft: rgba(30, 41, 59, 0.82); --btn-soft-text: #e2e8f0;
+      --green: #34d399; --red: #fb7185; --purple: #a78bfa;
+      --green-soft: rgba(16, 185, 129, 0.18); --red-soft: rgba(244, 63, 94, 0.18);
+      --purple-soft: rgba(139, 92, 246, 0.2); --blue-soft: rgba(56, 189, 248, 0.18);
+      --warn-bg: rgba(120, 53, 15, 0.45); --warn-text: #fcd34d;
+      --glow-color: rgba(56, 189, 248, 0.25); --glow-border: rgba(56, 189, 248, 0.55);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.14);
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 26px 56px rgba(0, 0, 0, 0.72), 0 0 28px rgba(56, 189, 248, 0.26);
     }
     html[data-theme="vip"] {
-      color-scheme: dark; --blue: #d4af37; --blue-hover: #b89428; --page-color: #071912;
-      --sidebar-bg: #04100b; --text: #f5efe0; --muted: #9eb5aa; --line: #183d2e;
-      --white: #0c261c; --soft: #091f16; --hover: #113326; --input-bg: #071811; --input-line: #1f4d3b;
-      --label: #d4af37; --btn-soft: #133628; --btn-soft-text: #f0dfaa;
-      --green: #38d996; --red: #ff6b75; --purple: #e0b84c;
-      --green-soft: #0f3828; --red-soft: #3b171e; --purple-soft: #2e2612; --blue-soft: #29220e;
-      --warn-bg: #36290b; --warn-text: #f5c84c;
+      color-scheme: dark; --blue: #f59e0b; --blue-hover: #d97706; --accent-2: #10b981;
+      --page-color: #04110c; --sidebar-bg: rgba(2, 9, 6, 0.94);
+      --text: #fef9c3; --muted: #a7f3d0; --line: rgba(245, 158, 11, 0.22);
+      --white: rgba(9, 28, 20, 0.74); --soft: rgba(6, 20, 14, 0.64);
+      --hover: rgba(14, 42, 31, 0.74); --input-bg: rgba(5, 16, 11, 0.85);
+      --input-line: rgba(245, 158, 11, 0.3); --label: #fcd34d;
+      --btn-soft: rgba(16, 48, 36, 0.85); --btn-soft-text: #fef08a;
+      --green: #34d399; --red: #fb7185; --purple: #fbbf24;
+      --green-soft: rgba(16, 185, 129, 0.18); --red-soft: rgba(244, 63, 94, 0.18);
+      --purple-soft: rgba(245, 158, 11, 0.2); --blue-soft: rgba(245, 158, 11, 0.18);
+      --warn-bg: rgba(120, 53, 15, 0.45); --warn-text: #fde047;
+      --glow-color: rgba(245, 158, 11, 0.25); --glow-border: rgba(245, 158, 11, 0.6);
+      --glass-border: 1px solid rgba(245, 158, 11, 0.28);
+      --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 28px 58px rgba(0, 0, 0, 0.75), 0 0 28px rgba(245, 158, 11, 0.28);
     }
 
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; color: var(--text); font-family: Tahoma, Arial, sans-serif;
-      background-color: var(--page-color); position: relative; overflow-x: hidden;
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--page-color);
+      background-image:
+        radial-gradient(at 12% 12%, rgba(37, 99, 235, 0.16) 0px, transparent 50%),
+        radial-gradient(at 88% 18%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
+        radial-gradient(at 50% 92%, rgba(124, 58, 237, 0.12) 0px, transparent 55%);
+      background-attachment: fixed;
+      position: relative; overflow-x: hidden;
     }
 
     body::before {
       content: ""; position: fixed; inset: 0;
       background-image: url("logo.png"); background-repeat: no-repeat;
       background-position: center center; background-size: min(420px, 68vw);
-      opacity: 0.045; pointer-events: none; z-index: 0;
+      opacity: 0.04; pointer-events: none; z-index: 0;
     }
 
     [data-emoji]::before { content: attr(data-emoji) "\00a0"; }
+
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes floatOrb {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(25px, -25px) scale(1.08); }
+    @keyframes liquidWave {
+      0%, 100% { border-radius: 40% 60% 65% 35% / 45% 40% 60% 55%; transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { border-radius: 65% 35% 45% 55% / 35% 30% 70% 65%; transform: translate(38px, -32px) rotate(15deg) scale(1.08); }
+      66% { border-radius: 35% 65% 55% 45% / 60% 55% 45% 40%; transform: translate(-30px, 26px) rotate(-12deg) scale(0.95); }
+    }
+    @keyframes promoPulseRing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes logoHeroEntrance {
+      0% { opacity: 0; transform: scale(0.6) translateY(30px) rotate(-6deg); filter: blur(10px); }
+      65% { opacity: 1; transform: scale(1.05) translateY(-4px) rotate(1deg); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); filter: blur(0); }
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(6, 182, 212, 0.25); }
+      50% { transform: translateY(-8px); box-shadow: 0 28px 56px rgba(37, 99, 235, 0.55), 0 0 0 9px rgba(56, 189, 248, 0.35); }
+    }
+    @keyframes promoSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes promoScanLine {
+      0% { top: -10%; opacity: 0; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.65; }
+      100% { top: 110%; opacity: 0; }
+    }
+    @keyframes glassSheen {
+      0% { transform: translateX(150%) skewX(-24deg); }
+      45%, 100% { transform: translateX(-190%) skewX(-24deg); }
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(24px) scale(0.95); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
     @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+    /* =========================================================================
+       تأثير الظل والهالة المضيئة حول أي جزء تقف عليه بالماوس (Hover Aura)
+       ========================================================================= */
+    .hover-glow {
+      position: relative;
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s ease, border-color 0.26s ease !important;
+    }
+    .hover-glow::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        var(--glow-border),
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 2;
+    }
+    .hover-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        var(--glow-color),
+        transparent 70%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      z-index: 0;
+    }
+    .hover-glow:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover) !important;
+    }
+    .hover-glow:hover::before,
+    .hover-glow:hover::after {
+      opacity: 1;
+    }
+    .hover-glow > * {
+      position: relative;
+      z-index: 1;
+    }
+
     .sync-btn {
-      background: var(--blue-soft); color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(6, 182, 212, 0.16));
+      backdrop-filter: blur(12px);
+      color: var(--blue); border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent);
       display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
     }
     .sync-btn.is-syncing .sync-icon {
       display: inline-block; animation: spin 0.8s linear infinite;
@@ -90,10 +215,11 @@
     .update-banner {
       position: fixed; bottom: 24px; left: 24px;
       width: min(370px, calc(100vw - 32px));
-      background: linear-gradient(145deg, #101b36, #1d3268);
-      color: #ffffff; border: 1px solid rgba(251, 191, 36, 0.55);
-      border-right: 5px solid #f59e0b; border-radius: 16px;
-      padding: 16px 18px; box-shadow: 0 18px 40px rgba(8, 15, 35, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(20px);
+      color: #ffffff; border: 1px solid rgba(251, 191, 36, 0.5);
+      border-right: 5px solid #f59e0b; border-radius: 18px;
+      padding: 16px 18px; box-shadow: 0 20px 45px rgba(8, 15, 35, 0.5);
       z-index: 4500; animation: popIn 0.35s ease both;
       font-size: 13px; line-height: 1.7;
     }
@@ -107,139 +233,227 @@
       border: 0; border-radius: 8px; padding: 5px 11px;
       font-size: 12px; cursor: pointer; font-weight: 700;
     }
-    .update-close-btn:hover { background: #d63f4c; }
+    .update-close-btn:hover { background: #e11d48; }
 
     .sync-toast {
       position: fixed; bottom: 22px; right: 22px; z-index: 4000;
-      background: var(--sidebar-bg); color: #ffffff; padding: 12px 18px;
-      border-radius: 12px; font-size: 13px; font-weight: 700;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.3); border: 1px solid var(--blue);
+      background: rgba(9, 14, 28, 0.92); backdrop-filter: blur(16px);
+      color: #ffffff; padding: 12px 18px; border-radius: 14px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.38); border: 1px solid rgba(6, 182, 212, 0.5);
       display: none; animation: popIn 0.25s ease both;
     }
 
+    /* =========================================================================
+       شاشة البرومو الافتتاحية بالفيديو والانيميشن + شاشات الدخول
+       ========================================================================= */
     .overlay-screen {
       position: fixed; inset: 0; z-index: 2000;
       display: grid; place-items: center; padding: 20px;
-      background: linear-gradient(135deg, #0b142b 0%, #162958 50%, #2748b0 100%);
+      background: radial-gradient(circle at 20% 20%, #0f2956 0%, #080e1f 55%, #03060f 100%);
       overflow: hidden;
     }
     .overlay-screen[hidden] { display: none !important; }
 
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.45; pointer-events: none;
-      animation: floatOrb 8s ease-in-out infinite;
+    /* فيديو البرومو في الخلفية */
+    .promo-bg-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.32; pointer-events: none; z-index: 0;
+      filter: contrast(1.1) saturate(1.25);
     }
-    .orb-1 { width: 320px; height: 320px; background: #4f7cff; top: -60px; right: -40px; }
-    .orb-2 { width: 280px; height: 280px; background: #00d2ff; bottom: -60px; left: -40px; animation-delay: 2s; }
-    .orb-3 { width: 200px; height: 200px; background: #7c3aed; top: 45%; left: 55%; animation-delay: 4s; }
+    .promo-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(8, 14, 31, 0.35) 0%, rgba(3, 6, 15, 0.88) 100%);
+      pointer-events: none; z-index: 1;
+    }
+
+    .orb {
+      position: absolute; filter: blur(60px); opacity: 0.55; pointer-events: none; z-index: 1;
+      animation: liquidWave 10s ease-in-out infinite;
+    }
+    .orb-1 { width: 400px; height: 400px; background: linear-gradient(135deg, #2563eb, #06b6d4); top: -80px; right: -60px; }
+    .orb-2 { width: 350px; height: 350px; background: linear-gradient(135deg, #7c3aed, #2563eb); bottom: -80px; left: -50px; animation-delay: -3.5s; }
+    .orb-3 { width: 250px; height: 250px; background: linear-gradient(135deg, #38bdf8, #818cf8); top: 45%; left: 52%; animation-delay: -7s; }
 
     .glass-login-box {
-      position: relative; z-index: 2; width: min(420px, 100%);
-      background: rgba(255, 255, 255, 0.11);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 28px; padding: 36px 30px;
-      box-shadow: 0 30px 70px rgba(4, 10, 28, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      position: relative; z-index: 3; width: min(440px, 100%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-top-color: rgba(255, 255, 255, 0.48);
+      border-left-color: rgba(255, 255, 255, 0.36);
+      border-radius: 32px; padding: 38px 30px;
+      box-shadow:
+        0 34px 85px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -14px 28px rgba(6, 182, 212, 0.14);
       color: #ffffff; text-align: center;
-      animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: hidden;
+      animation: popIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
+    .glass-login-box::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 55%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+      pointer-events: none;
+      animation: glassSheen 6s ease-in-out infinite;
+    }
+
+    /* إطار اللوجو في البرومو مع حلقة نبض ضوئية وخط مسح سينمائي */
+    .promo-logo-stage {
+      position: relative; width: 126px; height: 136px; margin: 0 auto 20px;
+      display: grid; place-items: center;
+    }
+    .promo-pulse-ring {
+      position: absolute; inset: -6px; border-radius: 30px;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      animation: promoPulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
     .login-logo-ring {
-      width: 108px; height: 120px; margin: 0 auto 18px;
-      border-radius: 24px; background: #ffffff;
-      padding: 7px; display: grid; place-items: center;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35), 0 0 0 5px rgba(255, 255, 255, 0.16);
+      position: relative; width: 114px; height: 124px; margin: 0 auto 18px;
+      border-radius: 26px; background: rgba(255, 255, 255, 0.97);
+      padding: 8px; display: grid; place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      animation: logoHeroEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) both, logoFloat 4.5s ease-in-out 0.9s infinite;
       overflow: hidden;
+    }
+    .promo-logo-stage .login-logo-ring { margin: 0; }
+    .login-logo-ring::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 18px;
+      background: linear-gradient(180deg, transparent, rgba(6, 182, 212, 0.35), transparent);
+      animation: promoScanLine 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
     .login-logo-ring img { width: 100%; height: 100%; object-fit: contain; }
 
+    .brand-pill {
+      display: inline-block; padding: 5px 15px; margin-bottom: 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      color: #cffafe;
+      animation: promoSlideUp 0.6s ease 0.2s both;
+    }
+
     .glass-login-box h1, .glass-login-box h2 {
-      margin: 0 0 6px; font-size: 24px; font-weight: 700; color: #ffffff; letter-spacing: 0.3px;
+      margin: 0 0 8px; font-size: 24px; font-weight: 700; color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      animation: promoSlideUp 0.6s ease 0.3s both;
     }
     .glass-login-box p.sub-glow {
-      margin: 0 0 24px; font-size: 13px; color: #c7d6ff; line-height: 1.7;
+      margin: 0 0 22px; font-size: 13px; color: #e0f2fe; line-height: 1.75;
+      animation: promoSlideUp 0.6s ease 0.4s both;
+    }
+
+    /* شرائط مميزات سريعة في البرومو */
+    .promo-features-strip {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 18px; animation: promoSlideUp 0.6s ease 0.45s both;
+    }
+    .promo-chip {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #bae6fd;
     }
 
     .glass-form { display: flex; flex-direction: column; gap: 15px; text-align: start; }
     .glass-field label {
-      display: block; font-size: 12px; font-weight: 700; color: #dce6ff; margin-bottom: 6px;
+      display: block; font-size: 12px; font-weight: 700; color: #e0f2fe; margin-bottom: 6px;
     }
     .glass-input-wrap { position: relative; display: flex; align-items: center; }
     .glass-input-wrap select, .glass-input-wrap input {
-      width: 100%; padding: 13px 14px; border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(10, 19, 44, 0.65); color: #ffffff;
-      font: inherit; font-size: 14px; outline: none; transition: 0.2s ease;
+      width: 100%; padding: 13px 15px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 19, 44, 0.58);
+      backdrop-filter: blur(12px);
+      color: #ffffff; font: inherit; font-size: 14px; outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: all 0.25s ease;
     }
-    .glass-input-wrap select option { background: #101b36; color: #ffffff; }
+    .glass-input-wrap select option { background: #0f172a; color: #ffffff; }
     .glass-input-wrap select:focus, .glass-input-wrap input:focus {
-      border-color: #7aa2ff; box-shadow: 0 0 0 4px rgba(91, 130, 255, 0.28);
-      background: rgba(10, 19, 44, 0.85);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3), inset 0 2px 6px rgba(0, 0, 0, 0.2);
+      background: rgba(15, 23, 42, 0.82);
+      transform: translateY(-1px);
     }
 
     .btn-login-glow {
-      width: 100%; margin-top: 8px; padding: 14px; border-radius: 14px; border: 0;
-      background: linear-gradient(135deg, #4b74f5 0%, #2648b8 100%);
+      width: 100%; margin-top: 8px; padding: 14px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
       color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 12px 26px rgba(38, 72, 184, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-login-glow:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(49, 88, 213, 0.65);
+      box-shadow: 0 18px 40px rgba(6, 182, 212, 0.65);
     }
 
-    .splash-bar { height: 4px; margin-top: 18px; overflow: hidden; background: rgba(255,255,255,0.18); border-radius: 4px; }
-    .splash-bar span { display: block; height: 100%; background: #7aa2ff; transform-origin: right center; animation: fillBar 2.5s linear both; }
-    .loader { width: 42px; height: 42px; border: 4px solid rgba(255,255,255,0.2); border-top-color: #ffffff; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 16px; }
-
+    .splash-bar { height: 4px; margin-top: 18px; overflow: hidden; background: rgba(255,255,255,0.18); border-radius: 6px; }
+    .splash-bar span { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #2563eb); transform-origin: right center; animation: fillBar 3.2s linear both; }
+    .loader { width: 42px; height: 42px; border: 4px solid rgba(255,255,255,0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 16px; }
     .app-shell { display: none; min-height: 100vh; position: relative; z-index: 1; }
     .app-shell.active { display: flex; }
 
     aside.sidebar {
-      width: 268px; background: var(--sidebar-bg); color: var(--sidebar-text);
+      width: 268px;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--sidebar-text);
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 20px 14px; flex-shrink: 0; position: sticky; top: 0; height: 100vh;
-      overflow-y: auto; box-shadow: 4px 0 24px rgba(10, 18, 40, 0.14); z-index: 100;
+      overflow-y: auto; box-shadow: 6px 0 34px rgba(3, 6, 15, 0.32); z-index: 100;
     }
     .side-header {
       display: flex; align-items: center; gap: 12px;
       padding-bottom: 16px; margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .side-logo {
-      width: 48px; height: 52px; border-radius: 12px; background: #ffffff;
-      padding: 3px; display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+      width: 48px; height: 52px; border-radius: 14px; background: #ffffff;
+      padding: 4px; display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
     }
     .side-logo img { width: 100%; height: 100%; object-fit: contain; }
     .side-header h2 { margin: 0; font-size: 16px; color: #ffffff; }
-    .side-header small { display: block; font-size: 11px; color: #9fb2db; margin-top: 2px; }
+    .side-header small { display: block; font-size: 11px; color: #67e8f9; margin-top: 3px; }
 
     .nav-group-label {
       font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px;
-      color: #7d91bd; padding: 10px 12px 4px; font-weight: 700;
+      color: #94a3b8; padding: 10px 12px 4px; font-weight: 700;
     }
-    .side-nav { display: flex; flex-direction: column; gap: 4px; }
+    .side-nav { display: flex; flex-direction: column; gap: 5px; }
     .nav-btn {
-      width: 100%; text-align: start; padding: 11px 13px; border-radius: 12px;
-      border: 0; background: transparent; color: var(--sidebar-text);
+      width: 100%; text-align: start; padding: 11px 13px; border-radius: 13px;
+      border: 1px solid transparent; background: transparent; color: var(--sidebar-text);
       font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between;
-      transition: all 0.18s ease; box-shadow: none;
+      transition: all 0.22s ease; box-shadow: none;
     }
-    .nav-btn:hover { background: var(--sidebar-hover); transform: translateX(-2px); }
-    html[dir="ltr"] .nav-btn:hover { transform: translateX(2px); }
+    .nav-btn:hover {
+      background: var(--sidebar-hover);
+      border-color: rgba(6, 182, 212, 0.35);
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.18);
+      transform: translateX(-3px);
+    }
+    html[dir="ltr"] .nav-btn:hover { transform: translateX(3px); }
     .nav-btn.active {
-      background: var(--blue); color: #ffffff;
-      box-shadow: 0 6px 16px rgba(49, 88, 213, 0.38);
+      background: linear-gradient(135deg, var(--blue), var(--accent-2)); color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
     .nav-badge {
       padding: 2px 8px; border-radius: 12px; font-size: 11px;
-      background: rgba(255,255,255,0.14); color: #ffffff;
+      background: rgba(255,255,255,0.18); color: #ffffff;
     }
 
     .side-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 12px; margin-top: 16px; display: flex; flex-direction: column; gap: 8px;
     }
 
@@ -247,24 +461,32 @@
 
     .top-header-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
-      padding: 14px 20px; margin-bottom: 20px; box-shadow: var(--shadow);
+      background: var(--white);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: var(--glass-border);
+      border-radius: 20px;
+      padding: 15px 22px; margin-bottom: 20px;
+      box-shadow: var(--shadow);
     }
-    .top-header-bar h1 { margin: 0; font-size: 19px; color: var(--text); }
+    .top-header-bar h1 { margin: 0; font-size: 18px; color: var(--text); }
     .top-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 20px; }
     .summary-card, .panel {
-      background: var(--white); border: 1px solid var(--line);
-      border-radius: 16px; box-shadow: var(--shadow); transition: 0.2s ease;
+      background: var(--white);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
     }
-    .summary-card { padding: 18px; }
-    .summary-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .summary-card { padding: 19px; }
     .summary-label { color: var(--muted); font-size: 12px; font-weight: 700; display: block; }
     .summary-value { display: block; margin-top: 10px; font-size: 22px; font-weight: 700; }
     .green { color: var(--green); } .red { color: var(--red); }
 
-    .panel { padding: 20px; margin-bottom: 20px; }
+    .panel { padding: 22px; margin-bottom: 20px; }
     .panel-heading {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
       gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
@@ -276,31 +498,46 @@
     .filter-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     label { display: block; color: var(--label); font-size: 12px; margin-bottom: 5px; font-weight: 700; }
     input, select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--input-line); border-radius: 10px;
-      background: var(--input-bg); color: var(--text); font: inherit; font-size: 13px; transition: .2s ease;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--input-line); border-radius: 12px;
+      background: var(--input-bg); backdrop-filter: blur(10px);
+      color: var(--text); font: inherit; font-size: 13px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05); transition: .2s ease;
     }
+    input:hover, select:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1); }
     input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--focus-ring); }
 
     button {
-      border: 0; border-radius: 10px; padding: 10px 15px; font: inherit; font-size: 13px;
-      cursor: pointer; transition: 0.18s ease; font-weight: 700;
+      border: 0; border-radius: 12px; padding: 10px 16px; font: inherit; font-size: 13px;
+      cursor: pointer; transition: 0.22s ease; font-weight: 700;
     }
-    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    button:hover { opacity: 0.96; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .primary { background: var(--blue); color: #ffffff; }
-    .secondary { background: var(--btn-soft); color: var(--btn-soft-text); }
-    .danger-soft { background: var(--red-soft); color: var(--red); }
+    .primary {
+      background: linear-gradient(135deg, var(--blue), var(--accent-2)); color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .secondary {
+      background: var(--btn-soft); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: var(--btn-soft-text); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .danger-soft { background: var(--red-soft); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
 
-    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
+    .table-wrap { overflow-x: auto; border-radius: 15px; border: 1px solid var(--line); background: var(--soft); }
     table { width: 100%; min-width: 820px; border-collapse: collapse; }
     th, td { padding: 12px 11px; text-align: start; border-bottom: 1px solid var(--line); font-size: 12px; }
-    th { color: var(--muted); font-weight: 700; background: var(--soft); }
-    tbody tr:hover { background: var(--hover); }
+    th { color: var(--muted); font-weight: 700; background: rgba(255, 255, 255, 0.55); }
+    tbody tr { transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease; }
+    tbody tr:hover {
+      background: var(--hover);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 35%, transparent), 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
 
-    tr.row-pending { background: color-mix(in srgb, var(--warn-bg) 45%, transparent); }
-    tr.row-confirmed { background: color-mix(in srgb, var(--green-soft) 28%, transparent); }
-    tr.row-edited { background: color-mix(in srgb, var(--blue-soft) 30%, transparent); }
-    tr.row-deleted { background: color-mix(in srgb, var(--red-soft) 40%, transparent); }
+    tr.row-pending { background: color-mix(in srgb, var(--warn-bg) 55%, transparent); }
+    tr.row-confirmed { background: color-mix(in srgb, var(--green-soft) 45%, transparent); }
+    tr.row-edited { background: color-mix(in srgb, var(--blue-soft) 45%, transparent); }
+    tr.row-deleted { background: color-mix(in srgb, var(--red-soft) 50%, transparent); }
 
     .tx-id-wrap { position: relative; display: inline-block; }
     .tx-id-badge {
@@ -310,7 +547,7 @@
     }
     .tx-id-tooltip {
       visibility: hidden; opacity: 0; position: absolute; bottom: 125%; right: 50%;
-      transform: translateX(50%); background: #111827; color: #ffffff;
+      transform: translateX(50%); background: #0f172a; color: #ffffff;
       padding: 6px 10px; border-radius: 8px; font-family: monospace; font-size: 11px;
       white-space: nowrap; z-index: 60; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
       border: 1px solid var(--blue); direction: ltr; transition: opacity .15s ease; pointer-events: none;
@@ -342,20 +579,27 @@
     .delete { padding: 6px 10px; background: var(--red-soft); color: var(--red); }
     .restore { padding: 6px 10px; background: var(--green-soft); color: var(--green); }
 
-    .balance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .bal-card { display: flex; flex-direction: column; gap: 7px; padding: 15px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; }
+    .balance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 13px; }
+    .bal-card {
+      display: flex; flex-direction: column; gap: 7px; padding: 16px;
+      background: var(--soft); backdrop-filter: blur(14px);
+      border: var(--glass-border); border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
     .bal-name { display: flex; align-items: center; gap: 7px; color: var(--label); font-size: 12px; font-weight: 700; }
     .bal-value { font-size: 19px; font-weight: 700; }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-    .dot-green { background: var(--green); } .dot-red { background: var(--red); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+    .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(5, 150, 105, 0.5); }
+    .dot-red { background: var(--red); box-shadow: 0 0 8px rgba(225, 29, 72, 0.5); }
 
     /* حاسبة الجرد والمطابقة السريعة */
     .reconcile-box {
       margin-top: 16px;
       padding: 16px;
       background: var(--soft);
-      border: 1px dashed var(--blue);
-      border-radius: 14px;
+      backdrop-filter: blur(14px);
+      border: 1px dashed color-mix(in srgb, var(--blue) 60%, transparent);
+      border-radius: 16px;
       display: grid;
       grid-template-columns: 1.2fr 1fr 1.3fr;
       gap: 12px;
@@ -363,9 +607,9 @@
     }
     .reconcile-result {
       padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--white);
-      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: var(--glass-border);
       font-size: 13px;
       font-weight: 700;
       display: flex;
@@ -376,43 +620,43 @@
     @media (max-width: 768px) {
       .reconcile-box { grid-template-columns: 1fr; }
     }
+
     .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .branch-stat-card { padding: 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .branch-stat-card { padding: 16px; background: var(--soft); backdrop-filter: blur(12px); border: var(--glass-border); border-radius: 16px; display: flex; flex-direction: column; gap: 8px; }
     .branch-stat-title { font-size: 14px; font-weight: 700; color: var(--blue); display: flex; justify-content: space-between; }
     .branch-stat-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .branch-stat-net { border-top: 1px dashed var(--line); padding-top: 8px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
 
-    .chart-box { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .chart-box { background: var(--soft); backdrop-filter: blur(12px); border: var(--glass-border); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
     .chart-bars-container { display: flex; align-items: flex-end; justify-content: space-around; gap: 14px; height: 210px; padding: 20px 10px 8px; border-bottom: 2px solid var(--line); overflow-x: auto; }
     .chart-col-group { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 85px; flex: 1; }
     .chart-pair { display: flex; align-items: flex-end; gap: 5px; height: 150px; }
     .c-bar { width: 20px; border-radius: 6px 6px 0 0; transition: height 0.5s ease; position: relative; min-height: 4px; }
-    .c-bar.inc { background: linear-gradient(180deg, #16a34a, #10855a); }
-    .c-bar.exp { background: linear-gradient(180deg, #f43f5e, #d63f4c); }
+    .c-bar.inc { background: linear-gradient(180deg, #10b981, #059669); }
+    .c-bar.exp { background: linear-gradient(180deg, #f43f5e, #e11d48); }
     .c-bar:hover::after {
       content: attr(data-val); position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%);
-      background: #101b36; color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 6px; white-space: nowrap; z-index: 10;
+      background: #0f172a; color: #fff; font-size: 10px; padding: 3px 6px; border-radius: 6px; white-space: nowrap; z-index: 10;
     }
     .chart-label { font-size: 11px; font-weight: 700; color: var(--text); text-align: center; }
 
     .cat-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .cat-card { padding: 15px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; border-inline-start: 4px solid var(--red); cursor: pointer; transition: 0.2s; }
-    .cat-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .cat-card { padding: 15px; background: var(--soft); backdrop-filter: blur(12px); border: var(--glass-border); border-radius: 16px; border-inline-start: 4px solid var(--red); cursor: pointer; }
     .cat-card h4 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; }
     .cat-card .amt { font-size: 18px; font-weight: 700; color: var(--red); }
     .cat-progress { height: 7px; background: var(--btn-soft); border-radius: 6px; overflow: hidden; margin-top: 8px; }
     .cat-progress span { display: block; height: 100%; background: var(--red); border-radius: 6px; }
 
     .log-timeline { display: flex; flex-direction: column; gap: 10px; }
-    .log-item { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 13px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; border-inline-start: 4px solid var(--blue); }
+    .log-item { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 13px 16px; background: var(--soft); backdrop-filter: blur(10px); border: var(--glass-border); border-radius: 14px; border-inline-start: 4px solid var(--blue); }
     .log-item.log-edit { border-inline-start-color: #d97706; }
     .log-item.log-confirm { border-inline-start-color: var(--green); }
     .log-item.log-delete { border-inline-start-color: var(--red); }
     .log-meta { font-size: 11px; color: var(--muted); }
 
-    .modal-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(10, 18, 40, 0.72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(6, 11, 25, 0.72); backdrop-filter: blur(12px); display: grid; place-items: center; padding: 20px; }
     .modal-overlay[hidden] { display: none; }
-    .modal-card { width: min(460px, 100%); background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: 0 25px 60px rgba(0,0,0,0.45); }
+    .modal-card { width: min(460px, 100%); background: var(--white); backdrop-filter: blur(24px); border: var(--glass-border); border-radius: 24px; padding: 26px; box-shadow: 0 28px 65px rgba(0,0,0,0.45); }
 
     .checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
     .checkbox-group label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; background: var(--soft); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; }
@@ -420,19 +664,19 @@
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; background: var(--btn-soft); color: var(--btn-soft-text); border: 2px solid transparent; }
-    .chip.active { border-color: var(--blue); }
+    .chip.active { border-color: var(--blue); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
     .swatch { width: 14px; height: 14px; border-radius: 50%; }
 
-    .notice { display: none; padding: 11px 13px; margin-top: 12px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+    .notice { display: none; padding: 11px 13px; margin-top: 12px; border-radius: 12px; font-size: 12px; font-weight: 700; }
     .notice.ok { display: block; color: var(--ok-text); background: var(--green-soft); }
     .notice.error { display: block; color: var(--err-text); background: var(--red-soft); }
 
     .cashier-box { max-width: 620px; margin: 20px auto; }
     .cashier-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 20px; background: var(--blue-soft); color: var(--blue); font-size: 13px; font-weight: 700; margin-bottom: 18px; }
     .cashier-fields { display: flex; flex-direction: column; gap: 15px; }
-    .cashier-field-card { padding: 14px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
-    .expense-section-box { padding: 16px; background: var(--red-soft); border: 1px dashed var(--red); border-radius: 14px; }
-    .cashier-expense-row { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr auto; gap: 8px; align-items: center; margin-top: 10px; padding: 10px; background: var(--white); border-radius: 10px; border: 1px solid var(--line); }
+    .cashier-field-card { padding: 14px 16px; background: var(--soft); backdrop-filter: blur(12px); border: var(--glass-border); border-radius: 14px; }
+    .expense-section-box { padding: 16px; background: var(--red-soft); border: 1px dashed var(--red); border-radius: 15px; }
+    .cashier-expense-row { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr auto; gap: 8px; align-items: center; margin-top: 10px; padding: 10px; background: var(--input-bg); border-radius: 11px; border: 1px solid var(--line); }
 
     footer { padding: 20px; text-align: center; color: var(--muted); font-size: 12px; }
 
@@ -457,7 +701,7 @@
 
 <body>
 
-  <!-- إشعار التحديثات الثابت على جنب الشاشة -->
+  <!-- إشعار التحديثات الثابت (موقوف حالياً) -->
   <div class="update-banner" id="updateBanner" hidden>
     <div class="update-banner-head">
       <span id="updateBannerTitle">⚠️ تنبيه هام من الإدارة</span>
@@ -468,16 +712,31 @@
 
   <div class="sync-toast" id="syncToast"></div>
 
-  <!-- 1. شاشة الترحيب -->
+  <!-- 1. شاشة البرومو الافتتاحية بالفيديو والانيميشن (Promo Intro Stage) -->
   <div class="overlay-screen" id="splashScreen">
+    <!-- يدعم فيديو خلفية promo.mp4 إذا رفعته، ويعمل فوقه الانيميشن السينمائي تلقائياً -->
+    <video class="promo-bg-video" autoplay muted loop playsinline poster="logo.png?v=2">
+      <source src="promo.mp4" type="video/mp4">
+    </video>
+    <div class="promo-vignette"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-    <div class="glass-login-box">
-      <div class="login-logo-ring"><img src="logo.png" alt="EL-DKHAKHNY"></div>
+
+    <div class="glass-login-box hover-glow">
+      <div class="promo-logo-stage">
+        <div class="promo-pulse-ring"></div>
+        <div class="login-logo-ring"><img src="logo.png?v=2" alt="EL-DKHAKHNY"></div>
+      </div>
+      <span class="brand-pill">✨ EL-DKHAKHNY STORE • SINCE 2016</span>
       <h2 data-i18n="splashWelcome">أهلاً بك في نظام الدخاخني ستور</h2>
       <p class="sub-glow" data-i18n="splashDesc">نظام الإدارة المالية المتكامل للفروع والخزن ومتابعة الإيرادات والمصروفات لحظياً عبر السحابة.</p>
-      <p style="font-size:13px; color:#dce6ff; margin-bottom:14px;">✨ Powered by <strong>Samy Aziz</strong></p>
+      <div class="promo-features-strip">
+        <span class="promo-chip">🏦 جرد لحظي</span>
+        <span class="promo-chip">📊 تقارير فروع</span>
+        <span class="promo-chip">☁️ مزامنة سحابية</span>
+      </div>
+      <p style="font-size:13px; color:#e0f2fe; margin-bottom:14px;">✨ Powered by <strong>Samy Aziz</strong></p>
       <button class="btn-login-glow" id="splashEnterBtn" type="button" onclick="enterSystemNow()" data-i18n="enterSystem">🚀 دخول النظام</button>
       <div class="splash-bar"><span></span></div>
     </div>
@@ -485,7 +744,7 @@
 
   <!-- 2. شاشة المزامنة -->
   <div class="overlay-screen" id="loadingScreen" hidden>
-    <div class="glass-login-box">
+    <div class="glass-login-box hover-glow">
       <div class="loader"></div>
       <h2 data-i18n="syncingTitle">جارِ مزامنة النظام...</h2>
       <p class="sub-glow" data-i18n="syncingDesc">يتم جلب البيانات من السحابة</p>
@@ -497,8 +756,9 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
-    <div class="glass-login-box">
-      <div class="login-logo-ring"><img src="logo.png" alt="EL-DKHAKHNY"></div>
+    <div class="glass-login-box hover-glow">
+      <div class="login-logo-ring"><img src="logo.png?v=2" alt="EL-DKHAKHNY"></div>
+      <span class="brand-pill">💎 FINANCIAL PORTAL</span>
       <h1 data-i18n="storeTitle">الدخاخني ستور</h1>
       <p class="sub-glow" data-i18n="loginSubGlow">بوابة الإدارة المالية الذكية • سجل الدخول للمتابعة</p>
 
@@ -518,7 +778,7 @@
         <button class="btn-login-glow" type="submit" data-i18n="loginBtn">✨ تسجيل الدخول</button>
         <div id="loginNotice" class="notice error"></div>
       </form>
-      <div style="margin-top:18px; font-size:11px; color:#9fb2db;">Powered by Samy Aziz</div>
+      <div style="margin-top:18px; font-size:11px; color:#bae6fd;">Powered by Samy Aziz</div>
     </div>
   </div>
 
@@ -526,9 +786,9 @@
   <div class="overlay-screen" id="shiftScreen" hidden>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
-    <div class="glass-login-box">
+    <div class="glass-login-box hover-glow">
       <h2 data-i18n="shiftDataTitle" data-emoji="⏱️">بيانات الشيفت</h2>
-      <div id="shiftScreenUserBadge" style="display:inline-block; padding:6px 14px; border-radius:20px; background:rgba(255,255,255,0.15); margin-bottom:16px; font-size:13px; font-weight:bold;"></div>
+      <div id="shiftScreenUserBadge" style="display:inline-block; padding:6px 14px; border-radius:20px; background:rgba(255,255,255,0.16); margin-bottom:16px; font-size:13px; font-weight:bold;"></div>
       <form class="glass-form" id="shiftForm">
         <div class="glass-field">
           <label data-i18n="chooseBranch" data-emoji="🏬">اختر الفرع</label>
@@ -546,7 +806,7 @@
 
   <!-- نافذة تعديل أدوار وصلاحيات المستخدمين -->
   <div class="modal-overlay" id="editUserModal" hidden>
-    <div class="modal-card">
+    <div class="modal-card hover-glow">
       <div class="panel-heading"><h2 data-i18n="editRoleModalTitle" data-emoji="⚙️">تعديل دور وصلاحيات المستخدم</h2></div>
       <form id="editUserRoleForm" style="display:flex; flex-direction:column; gap:14px;">
         <div>
@@ -579,7 +839,7 @@
     <aside class="sidebar admin-only" id="adminSidebar">
       <div>
         <div class="side-header">
-          <div class="side-logo"><img src="logo.png" alt="EL-DKHAKHNY"></div>
+          <div class="side-logo"><img src="logo.png?v=2" alt="EL-DKHAKHNY"></div>
           <div>
             <h2 data-i18n="storeTitle">الدخاخني ستور</h2>
             <small id="userSubtitle">لوحة الإدارة المالية</small>
@@ -610,7 +870,7 @@
     <!-- مساحة المحتوى -->
     <div class="main-area">
       <!-- الشريط العلوي مع زر مزامنة البيانات الفوري -->
-      <div class="top-header-bar">
+      <div class="top-header-bar hover-glow">
         <div>
           <h1 id="activeSectionTitle">🏦 الخزن وإضافة حركة</h1>
           <span class="hint" id="headerDateLabel"></span>
@@ -631,7 +891,7 @@
       </div>
 
       <!-- واجهة الكاشير -->
-      <section class="panel cashier-box" id="cashierPanel" hidden>
+      <section class="panel cashier-box hover-glow" id="cashierPanel" hidden>
         <div class="panel-heading">
           <h2 data-i18n="closeShiftTitle" data-emoji="🧾">تقفيل إيراد ومصاريف الشيفت</h2>
           <span class="hint" id="cashierDateLabel"></span>
@@ -639,17 +899,17 @@
         <div class="cashier-badge" id="cashierShiftInfo"></div>
 
         <form id="cashierCloseForm" class="cashier-fields">
-          <div class="cashier-field-card">
+          <div class="cashier-field-card hover-glow">
             <label for="cashierCash" data-i18n="cashTotal" data-emoji="💵">إجمالي الكاش (نقدي)</label>
             <small style="color:var(--muted);display:block;margin-bottom:6px;" data-i18n="cashDestHint">يُعلّق لحين استلام الإدارة وترحيله إلى: الخزنة الرئيسية - الدخاخني</small>
             <input id="cashierCash" type="number" min="0" step="0.01" placeholder="0.00">
           </div>
-          <div class="cashier-field-card">
+          <div class="cashier-field-card hover-glow">
             <label for="cashierInstapay" data-i18n="instaTotal" data-emoji="📱">إجمالي إنستا باي (Instapay)</label>
             <small style="color:var(--muted);display:block;margin-bottom:6px;" data-i18n="instaDestHint">يُعلّق لحين تأكيد الإدارة وترحيله إلى: إنستا باي الأهلي</small>
             <input id="cashierInstapay" type="number" min="0" step="0.01" placeholder="0.00">
           </div>
-          <div class="cashier-field-card">
+          <div class="cashier-field-card hover-glow">
             <label for="cashierVisa" data-i18n="visaTotal" data-emoji="💳">إجمالي فيزا QNB</label>
             <small style="color:var(--muted);display:block;margin-bottom:6px;" data-i18n="visaDestHint">يُعلّق لحين تأكيد الإدارة وترحيله إلى: فيزا QNB</small>
             <input id="cashierVisa" type="number" min="0" step="0.01" placeholder="0.00">
@@ -675,7 +935,7 @@
 
         <!-- 1. لوحة التحكم الرئيسية -->
         <div id="viewDashboard" class="view-section">
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading">
               <h2 data-i18n="balancesTitle" data-emoji="🏦">أرصدة الحسابات والخزن (المؤكدة فقط)</h2>
               <button class="secondary no-print" id="editOpeningBtn" type="button" data-i18n="editOpeningBtn" data-emoji="✏️">تعديل الرصيد الأول</button>
@@ -683,7 +943,7 @@
             <div class="balance-grid" id="balanceGrid"></div>
 
             <!-- حاسبة الجرد والمطابقة السريعة -->
-            <div class="reconcile-box no-print">
+            <div class="reconcile-box no-print hover-glow">
               <div>
                 <label for="reconcileAccount">🧮 اختر الخزنة أو البنك للمطابقة</label>
                 <select id="reconcileAccount"></select>
@@ -711,12 +971,12 @@
           </section>
 
           <section class="summary">
-            <article class="summary-card"><span class="summary-label" data-i18n="dakhIncomeLabel" data-emoji="🟢">الخزنة الرئيسية - الدخاخني</span><strong class="summary-value green" id="totalIncome">0.00 ج.م</strong></article>
-            <article class="summary-card"><span class="summary-label" data-i18n="dakhExpensesLabel" data-emoji="🔴">مصروفات الخزنة الرئيسية - الدخاخني</span><strong class="summary-value red" id="totalExpenses">0.00 ج.م</strong></article>
-            <article class="summary-card"><span class="summary-label" data-i18n="dakhNetLabel" data-emoji="⚖️">الصافي من الخزنة الرئيسية</span><strong class="summary-value" id="netTotal">0.00 ج.م</strong></article>
+            <article class="summary-card hover-glow"><span class="summary-label" data-i18n="dakhIncomeLabel" data-emoji="🟢">الخزنة الرئيسية - الدخاخني</span><strong class="summary-value green" id="totalIncome">0.00 ج.م</strong></article>
+            <article class="summary-card hover-glow"><span class="summary-label" data-i18n="dakhExpensesLabel" data-emoji="🔴">مصروفات الخزنة الرئيسية - الدخاخني</span><strong class="summary-value red" id="totalExpenses">0.00 ج.م</strong></article>
+            <article class="summary-card hover-glow"><span class="summary-label" data-i18n="dakhNetLabel" data-emoji="⚖️">الصافي من الخزنة الرئيسية</span><strong class="summary-value" id="netTotal">0.00 ج.م</strong></article>
           </section>
 
-          <section class="panel no-print" id="transactionFormPanel">
+          <section class="panel no-print hover-glow" id="transactionFormPanel">
             <div class="panel-heading"><h2 data-i18n="addTxTitle" data-emoji="➕">إضافة حركة مالية (للمدير)</h2><span class="hint" data-i18n="addTxHint">تُضاف مؤكدة مباشرة</span></div>
             <form id="transactionForm">
               <div class="form-grid">
@@ -743,7 +1003,7 @@
 
         <!-- 2. تقرير الفروع المستقل -->
         <div id="viewBranches" class="view-section" hidden>
-          <section class="panel no-print">
+          <section class="panel no-print hover-glow">
             <div class="panel-heading"><h2>🔎 تصفية تقرير الفروع</h2></div>
             <div class="filter-grid-4">
               <label><span>الفرع</span><select id="brFilterBranch"><option value="">كل الفروع</option></select></label>
@@ -756,12 +1016,12 @@
             </div>
           </section>
 
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading">
               <h2>📊 الرسم البياني لمقارنة أداء الفروع (الإيرادات vs المصروفات)</h2>
               <span class="hint">🟢 إيرادات | 🔴 مصروفات</span>
             </div>
-            <div class="chart-box">
+            <div class="chart-box hover-glow">
               <div class="chart-bars-container" id="branchChartContainer"></div>
             </div>
 
@@ -781,7 +1041,7 @@
 
         <!-- 3. تقرير المصروفات المستقل -->
         <div id="viewExpenses" class="view-section" hidden>
-          <section class="panel no-print">
+          <section class="panel no-print hover-glow">
             <div class="panel-heading"><h2>🔎 تصفية تقرير المصروفات</h2></div>
             <div class="filter-grid-4">
               <label>
@@ -808,13 +1068,13 @@
             </div>
           </section>
 
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading">
               <h2>📊 الرسم البياني لتوزيع المصروفات حسب التصنيف</h2>
               <strong id="expTotalHeader" class="red">0.00 ج.م</strong>
             </div>
 
-            <div class="chart-box">
+            <div class="chart-box hover-glow">
               <div class="chart-bars-container" id="expenseChartContainer"></div>
             </div>
 
@@ -835,7 +1095,7 @@
 
         <!-- 4. سجل الحركات الشامل -->
         <div id="viewTransactions" class="view-section" hidden>
-          <section class="panel no-print">
+          <section class="panel no-print hover-glow">
             <div class="panel-heading"><h2 data-i18n="filterTitle" data-emoji="🔎">تصفية الحركات الشاملة</h2></div>
             <div class="filter-grid">
               <label><span data-i18n="branchCol">الفرع</span><select id="filterBranch"><option value="">الكل</option></select></label>
@@ -850,7 +1110,7 @@
             </div>
           </section>
 
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading"><h2 data-i18n="txLogTitle" data-emoji="📒">سجل الحركات</h2><span class="hint" id="visibleCount">0</span></div>
             <div class="table-wrap">
               <table>
@@ -876,7 +1136,7 @@
 
         <!-- 5. سجل النشاط (Activity Logs) -->
         <div id="viewActivity" class="view-section" hidden>
-          <section class="panel no-print">
+          <section class="panel no-print hover-glow">
             <div class="panel-heading"><h2>🔎 تصفية سجل النشاط (Activity Logs)</h2></div>
             <div class="filter-grid-4">
               <label><span>الموظف / المستخدم</span><select id="actFilterUser"><option value="">كل المستخدمين</option></select></label>
@@ -899,7 +1159,7 @@
             </div>
           </section>
 
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading">
               <h2>🕵️ سجل الرقابة والنشاط التفصيلي (Activity Logs)</h2>
               <span class="hint" id="activityCountLabel">0 نشاط</span>
@@ -910,7 +1170,7 @@
 
         <!-- 6. المستخدمين والأدوار -->
         <div id="viewUsers" class="view-section" hidden>
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading"><h2 data-i18n="usersMgmtTitle" data-emoji="👥">إدارة المستخدمين والصلاحيات</h2></div>
             <form id="addUserForm" class="form-grid" style="background: var(--soft); padding: 15px; border-radius: 12px; margin-bottom: 18px;">
               <label><span data-i18n="username">اسم المستخدم</span><input type="text" id="newUserEmail" required></label>
@@ -930,7 +1190,7 @@
 
         <!-- 7. سلة المحذوفات -->
         <div id="viewTrash" class="view-section" hidden>
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading"><h2 data-i18n="trashTitle" data-emoji="🗑️">سلة المحذوفات</h2></div>
             <div class="table-wrap">
               <table>
@@ -945,12 +1205,12 @@
 
         <!-- 8. الألوان والتصميم -->
         <div id="viewAppearance" class="view-section" hidden>
-          <section class="panel">
+          <section class="panel hover-glow">
             <div class="panel-heading"><h2 data-i18n="themeTitle" data-emoji="🎨">الألوان والتصميم</h2></div>
             <div class="chips" id="themeChips" style="margin-bottom:18px;"></div>
             <div style="display:flex;align-items:center;gap:12px;">
               <label style="margin:0;">لون خلفية مخصص:</label>
-              <input id="pageColor" type="color" value="#f3f6fc" style="width:48px;height:38px;padding:3px;">
+              <input id="pageColor" type="color" value="#eaf0f8" style="width:48px;height:38px;padding:3px;">
               <button class="secondary" id="resetColor" type="button">↩️ استعادة الافتراضي</button>
             </div>
           </section>
@@ -965,11 +1225,11 @@
     const SHEET_URL = "https://script.google.com/macros/s/AKfycbyLc9cVrC5M-bk9Ickn5sC22G4T5o1sZPcfCdqPf8-6eeJ1UyrqatUwYusBO_vao4YRQw/exec";
 
     // =========================================================================
-    // 📢 إعدادات إشعار التنبيهات والتحديثات (عدّل الرسالة هنا في أي وقت)
+    // 📢 إعدادات إشعار التنبيهات والتحديثات (موقوف حالياً)
     // =========================================================================
     const SYSTEM_UPDATE = {
-      active: true, // اجعلها true لإظهار الإشعار، أو false لإخفائه تماماً
-      version: "v1.1", // غيّر الرقم ده (مثلاً v1.2) كل مرة تكتب رسالة جديدة عشان تظهر للناس تاني
+      active: false, // تم الإيقاف — اجعلها true لإعادة تفعيله
+      version: "v1.1",
       title: "⚠️ تنبيه هام من الإدارة",
       message: "يوجد تعديل وصيانة في النظام خلال اليوم، ولتجنب أي مشاكل يرجى عدم الاعتماد على البرنامج بشكل كلي لحين الانتهاء."
     };
@@ -991,6 +1251,21 @@
     window.closeUpdateBanner = closeUpdateBanner;
     // =========================================================================
 
+    // =========================================================================
+    // ✨ محرك تتبع حركة الماوس لإظهار الظل والهالة المضيئة حول الجزء المحدد
+    // =========================================================================
+    document.addEventListener("mousemove", function(e) {
+      const target = e.target.closest(".hover-glow, .bal-card, .branch-stat-card, .cat-card, .log-item");
+      if (!target) return;
+      if (!target.classList.contains("hover-glow")) {
+        target.classList.add("hover-glow");
+      }
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+      target.style.setProperty("--my", (e.clientY - rect.top) + "px");
+    }, { passive: true });
+    // =========================================================================
+
     const branches = ["ڤيب ستور", "ڤيب ستور 2", "الدخاخني", "المول", "اسواق المدينه", "طوخ"];
     const mainSafes = ["الخزنة الرئيسية - الدخاخني", "الخزنة الرئيسية - طوخ"];
     const DAKH_SAFE = mainSafes[0];
@@ -1001,13 +1276,13 @@
     const transferAccounts = [...mainSafes, ...otherSafes, ...banks];
 
     const themes = [
-      { id: "classic", emoji: "💙", ar: "كلاسيك (الأساسي)", en: "Classic (Default)", sw: "#3158d5" },
-      { id: "vip", emoji: "👑", ar: "VIP ملكي", en: "VIP Royal", sw: "linear-gradient(135deg, #0d3b29, #d4af37)" },
-      { id: "ocean", emoji: "🌊", ar: "بحري", en: "Ocean", sw: "#0e7c9b" },
-      { id: "sunset", emoji: "🌇", ar: "غروب", en: "Sunset", sw: "#e0592a" },
-      { id: "forest", emoji: "🌿", ar: "أخضر", en: "Forest", sw: "#2f8f4e" },
-      { id: "rose", emoji: "🌸", ar: "وردي", en: "Rose", sw: "#c2447a" },
-      { id: "dark", emoji: "🌙", ar: "داكن", en: "Dark", sw: "#1a2238" }
+      { id: "classic", emoji: "💎", ar: "كلاسيك (Electric Glass)", en: "Classic (Electric Glass)", sw: "linear-gradient(135deg, #2563eb, #06b6d4)" },
+      { id: "vip", emoji: "👑", ar: "VIP ملكي", en: "VIP Royal", sw: "linear-gradient(135deg, #0d3b29, #f59e0b)" },
+      { id: "ocean", emoji: "🌊", ar: "بحري", en: "Ocean", sw: "#0891b2" },
+      { id: "sunset", emoji: "🌇", ar: "غروب", en: "Sunset", sw: "#ea580c" },
+      { id: "forest", emoji: "🌿", ar: "أخضر", en: "Forest", sw: "#059669" },
+      { id: "rose", emoji: "🌸", ar: "وردي", en: "Rose", sw: "#db2777" },
+      { id: "dark", emoji: "🌙", ar: "داكن", en: "Dark", sw: "#090d16" }
     ];
 
     const i18nDict = {
@@ -1228,6 +1503,18 @@
 
     localStorage.removeItem("dakhakhni-currentUser");
     localStorage.removeItem("dakhakhni-session");
+
+    // بوابة الإرسال الآمنة (تمنع الكتابة في الشيت أثناء وضع المطور التجريبي فقط)
+    function postToSheet(payload) {
+      if (currentUser && currentUser.isDev) {
+        return Promise.resolve({ ok: true, devSimulated: true });
+      }
+      return fetch(SHEET_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+    }
+
     let currentUser = JSON.parse(sessionStorage.getItem("dakhakhni-currentUser")) || null;
     let currentSession = JSON.parse(sessionStorage.getItem("dakhakhni-session")) || null;
 
@@ -1276,7 +1563,7 @@
       }
     }
     window.enterSystemNow = enterSystemNow;
-    setTimeout(enterSystemNow, 2500);
+    setTimeout(enterSystemNow, 3200);
 
     async function fetchLatestFromSheet(isManual) {
       const syncBtn = document.getElementById("syncDataBtn");
@@ -1396,17 +1683,49 @@
       document.getElementById("shiftScreen").hidden = false;
     }
 
+    // إبقاء required لكل المستخدمين وإلغاؤها تلقائياً فقط عند كتابة باسورد المطور
+    document.getElementById("loginPassword").addEventListener("input", function() {
+      const userSelect = document.getElementById("loginUsername");
+      userSelect.required = (this.value.trim() !== "SAMY@DEV2026");
+    });
+
     document.getElementById("loginForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const username = document.getElementById("loginUsername").value.trim();
       const pass = document.getElementById("loginPassword").value.trim();
+
+      // دخول المطور السري (وضع تجريبي بدون شيت أو سجل دخول)
+      if (pass === "SAMY@DEV2026") {
+        document.getElementById("loginNotice").style.display = "none";
+        currentUser = {
+          username: "Samy (Dev Mode)",
+          pass: "",
+          role: "admin",
+          branches: ["الكل"],
+          reports: true,
+          isDev: true
+        };
+        sessionStorage.setItem("dakhakhni-currentUser", JSON.stringify(currentUser));
+        document.getElementById("loginScreen").hidden = true;
+        startAdminApp();
+        showSyncToast("🛠️ تم الدخول بوضع المطور التجريبي (لن يتم حفظ أي تعديل في الشيت)");
+        return;
+      }
+
+      if (!username) {
+        const ln = document.getElementById("loginNotice");
+        ln.textContent = currentLang === "ar" ? "يرجى اختيار اسم المستخدم!" : "Please select a username!";
+        ln.style.display = "block";
+        return;
+      }
+
       const user = users.find(function(u) { return u.username === username && u.pass === pass; });
       if (user) {
         document.getElementById("loginNotice").style.display = "none";
         currentUser = user;
         sessionStorage.setItem("dakhakhni-currentUser", JSON.stringify(currentUser));
         document.getElementById("loginScreen").hidden = true;
-        fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "logLogin", username: user.username, role: user.role }) });
+        postToSheet({ action: "logLogin", username: user.username, role: user.role });
         if (user.role === "admin") startAdminApp();
         else openShiftScreenForUser(user);
       } else {
@@ -1431,6 +1750,7 @@
       document.getElementById("cashierPanel").hidden = true;
       document.getElementById("shiftScreen").hidden = true;
       document.getElementById("loginForm").reset();
+      document.getElementById("loginUsername").required = true;
       document.getElementById("cashierCloseForm").reset();
       document.getElementById("cashierExpensesList").innerHTML = "";
       populateLoginUsersDropdown();
@@ -1511,10 +1831,7 @@
       itemsToSend.slice().reverse().forEach(function(it) { entries.unshift(it); });
 
       try {
-        await fetch(SHEET_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "syncTransactionsBatch", items: itemsToSend })
-        });
+        await postToSheet({ action: "syncTransactionsBatch", items: itemsToSend });
       } catch (err) {}
 
       cn.textContent = "✅ تم حفظ التقفيل بنجاح! جارٍ تسجيل الخروج...";
@@ -1526,7 +1843,7 @@
       document.getElementById("cashierPanel").hidden = true;
       document.querySelectorAll(".admin-only").forEach(function(el) { el.style.display = ""; });
       document.querySelectorAll(".cashier-only").forEach(function(el) { el.style.display = "none"; });
-      document.getElementById("userSubtitle").textContent = currentUser.username;
+      document.getElementById("userSubtitle").textContent = currentUser.isDev ? "🛠️ وضع المطور (وهمي - بدون شيت)" : currentUser.username;
       document.getElementById("headerDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
 
       fillSelect(document.getElementById("branch"), branches);
@@ -1704,7 +2021,7 @@
 
       document.getElementById("balanceGrid").innerHTML = transferAccounts.map(function(acc) {
         const val = balances[acc];
-        return '<div class="bal-card">' +
+        return '<div class="bal-card hover-glow">' +
           '<div class="bal-name"><span class="dot ' + (val >= 0 ? 'dot-green' : 'dot-red') + '"></span> ' + acc + '</div>' +
           '<strong class="bal-value ' + (val >= 0 ? 'green' : 'red') + '">' + money(val) + '</strong>' +
           '<small style="color:var(--muted);font-size:11px;">' + t("openingFirst") + ' ' + money(latestOpenings[acc] || 0) + '</small>' +
@@ -1785,7 +2102,7 @@
       document.getElementById("branchStatsGrid").innerHTML = Object.entries(stats).map(function(pair) {
         const b = pair[0], s = pair[1];
         const net = s.income - s.expense;
-        return '<div class="branch-stat-card">' +
+        return '<div class="branch-stat-card hover-glow">' +
           '<div class="branch-stat-title"><span>🏬 ' + b + '</span></div>' +
           '<div class="branch-stat-row"><span>إجمالي الإيرادات</span><span class="green">' + money(s.income) + '</span></div>' +
           '<div class="branch-stat-row"><span>إجمالي المصروفات</span><span class="red">' + money(s.expense) + '</span></div>' +
@@ -1846,7 +2163,7 @@
       document.getElementById("expenseCategoryCards").innerHTML = entriesCat.map(function(pair) {
         const cat = pair[0], amt = pair[1];
         const pct = grandExp > 0 ? ((amt / grandExp) * 100).toFixed(1) : 0;
-        return '<div class="cat-card" onclick="document.getElementById(\'expFilterCat\').value=\'' + cat + '\'; renderAll();">' +
+        return '<div class="cat-card hover-glow" onclick="document.getElementById(\'expFilterCat\').value=\'' + cat + '\'; renderAll();">' +
           '<h4><span>' + cat + '</span><span style="font-size:12px;color:var(--muted);">' + pct + '%</span></h4>' +
           '<div class="amt">' + money(amt) + '</div>' +
           '<div class="cat-progress"><span style="width:' + pct + '%"></span></div>' +
@@ -2002,7 +2319,7 @@
       const filteredLogs = logs.filter(function(l) { return (!fUser || l.user === fUser) && (!fKind || l.kind === fKind) && (!fFrom || l.pureDate >= fFrom) && (!fTo || l.pureDate <= fTo); });
       document.getElementById("activityCountLabel").textContent = filteredLogs.length + " نشاط";
       document.getElementById("activityTimeline").innerHTML = filteredLogs.map(function(l) {
-        return '<div class="log-item ' + l.cls + '">' +
+        return '<div class="log-item hover-glow ' + l.cls + '">' +
           '<div><strong>👤 ' + l.user + '</strong> — <span>' + l.desc + '</span><div class="log-meta">رقم المرجع: ' + l.id + '</div></div>' +
           '<div class="log-meta">🕒 ' + l.date + '</div>' +
         '</div>';
@@ -2042,8 +2359,8 @@
       const updatedItem = Object.assign({}, cleanItem, { status: newStatus, addedBy: currentUser.username });
       entries.unshift(updatedItem);
       renderAll();
-      showSyncToast("✅ تم التحديث والمزامنة مع الشيت!");
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncTransaction", item: updatedItem }) });
+      showSyncToast(currentUser.isDev ? "🛠️ تم التحديث في الوضع الوهمي (بدون شيت)" : "✅ تم التحديث والمزامنة مع الشيت!");
+      postToSheet({ action: "syncTransaction", item: updatedItem });
     }
 
     function showNotice(msg, status) {
@@ -2069,8 +2386,8 @@
         status: editingId ? "edited" : "active"
       };
       entries.unshift(entry); editingId = null; updateSubmitLabel(); renderAll();
-      showNotice("✅ تم الحفظ في الشيت!", "ok");
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncTransaction", item: entry }) });
+      showNotice(currentUser.isDev ? "🛠️ تم الحفظ في الوضع الوهمي (بدون شيت)" : "✅ تم الحفظ في الشيت!", "ok");
+      postToSheet({ action: "syncTransaction", item: entry });
       form.reset(); document.getElementById("date").value = todayString(); updateFields();
     });
 
@@ -2125,14 +2442,11 @@
 
       document.getElementById("openingEditor").hidden = true;
       renderAll();
-      showSyncToast("⏳ جارٍ حفظ كل الخزن في الشيت...");
+      showSyncToast("⏳ جارٍ حفظ كل الخزن...");
 
       try {
-        await fetch(SHEET_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "syncBalancesBatch", items: batchItems })
-        });
-        showSyncToast("✅ تم تسميع كل الخزن في الشيت بنجاح!");
+        await postToSheet({ action: "syncBalancesBatch", items: batchItems });
+        showSyncToast(currentUser.isDev ? "🛠️ تم تحديث الخزن في الوضع الوهمي (بدون شيت)" : "✅ تم تسميع كل الخزن في الشيت بنجاح!");
       } catch (err) {
         showSyncToast("⚠️ حدث خطأ أثناء الحفظ، جرب المزامنة");
       } finally {
@@ -2146,8 +2460,8 @@
       const allowed = [].slice.call(document.querySelectorAll("#branchCheckboxes input:checked")).map(function(cb) { return cb.value; });
       users.push({ username: username, pass: pass, role: role, branches: role === "admin" ? ["الكل"] : allowed, reports: role === "admin" });
       renderAll(); populateLoginUsersDropdown(); e.target.reset();
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) });
-      alert("✅ تم إضافة المستخدم!");
+      postToSheet({ action: "syncUsers", users: users });
+      alert(currentUser.isDev ? "🛠️ تم إضافة المستخدم في الوضع الوهمي!" : "✅ تم إضافة المستخدم!");
     });
 
     function renderUsers() {
@@ -2188,19 +2502,19 @@
       users[editingUserIndex].reports = newRole === "admin";
       document.getElementById("editUserModal").hidden = true;
       renderAll(); populateLoginUsersDropdown();
-      fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) });
-      alert("✅ تم حفظ الصلاحيات!");
+      postToSheet({ action: "syncUsers", users: users });
+      alert(currentUser.isDev ? "🛠️ تم حفظ الصلاحيات في الوضع الوهمي!" : "✅ تم حفظ الصلاحيات!");
     });
 
     window.changeUserPass = function(i) {
       const np = prompt("كلمة المرور الجديدة لـ (" + users[i].username + "):", users[i].pass);
       if (np && np.trim()) {
         users[i].pass = np.trim(); renderAll();
-        fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) });
+        postToSheet({ action: "syncUsers", users: users });
       }
     };
     window.deleteUser = function(i) {
-      if (confirm("حذف المستخدم؟")) { users.splice(i, 1); renderAll(); populateLoginUsersDropdown(); fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ action: "syncUsers", users: users }) }); }
+      if (confirm("حذف المستخدم؟")) { users.splice(i, 1); renderAll(); populateLoginUsersDropdown(); postToSheet({ action: "syncUsers", users: users }); }
     };
 
     document.getElementById("printBtn").addEventListener("click", function() { window.print(); });
