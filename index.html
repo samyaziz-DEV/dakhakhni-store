@@ -1578,13 +1578,14 @@
     }
 
     function parseCleanAmount(val) {
-      if (typeof val === "number") return isNaN(val) ? 0 : val;
-      const cleaned = String(val || "0")
-        .replace(/[,،\sج\.مEGP]/g, "")
-        .replace(/[٠-٩]/g, function(d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); });
-      const num = parseFloat(cleaned);
-      return isNaN(num) ? 0 : num;
-    }
+  if (typeof val === "number") return isNaN(val) ? 0 : val;
+  const cleaned = String(val || "0")
+    .replace(/[٠-٩]/g, function(d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/[,،\sم.جEGP]/g, function(m) { return m === "." ? "." : ""; })
+    .replace(/[^\d.-]/g, "");
+  const num = parseFloat(cleaned);
+  return isNaN(num) ? 0 : num;
+}
 
     function cleanAccountName(name) {
       return String(name || "").trim().replace(/\s+/g, " ");
@@ -1691,7 +1692,7 @@
     }
     function money(value) {
       const curr = currentLang === "ar" ? "ج.م" : "EGP";
-      return parseCleanAmount(value).toLocaleString(currentLang === "ar" ? "ar-EG" : "en-EG", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + curr;
+      return parseCleanAmount(value).toLocaleString("en-US", { useGrouping: false, minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + curr;
     }
 
     document.querySelectorAll(".nav-btn").forEach(function(btn) {
