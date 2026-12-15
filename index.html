@@ -554,7 +554,24 @@
       <p class="sub-glow" data-i18n="syncingDesc">يتم جلب البيانات من السحابة</p>
     </div>
   </div>
-
+  
+<!-- نافذة فيديو شرح التثبيت بالصوت -->
+<div class="modal-overlay" id="installTutorialModal" hidden>
+  <div class="modal-card hover-glow" style="width:min(540px, 100%); text-align:center; padding:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; font-size:16px;">📲 طريقة تثبيت تطبيق الدخاخني ستور</h3>
+      <button type="button" class="danger-soft" style="padding:6px 12px;" onclick="closeInstallTutorial()">إغلاق ✖</button>
+    </div>
+    <video id="installGuideVideo" controls playsinline style="width:100%; border-radius:14px; background:#000; max-height:360px;">
+      <source src="install-guide.mp4" type="video/mp4">
+    </video>
+    <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
+      <button type="button" class="primary" onclick="unmuteAndPlayGuide()">🔊 تشغيل بالصوت</button>
+      <button type="button" class="secondary" onclick="closeInstallTutorial()">فهمت، متابعة للدخول ✅</button>
+    </div>
+  </div>
+</div>
+  
   <div class="overlay-screen" id="loginScreen" hidden>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -564,6 +581,7 @@
       <span class="brand-pill">💎 FINANCIAL PORTAL</span>
       <div style="margin-bottom:10px;">
         <button type="button" class="install-app-btn pwa-install-trigger" hidden>📥 تثبيت التطبيق</button>
+        <button type="button" class="secondary" style="padding:9px 14px; font-size:12px;" onclick="openInstallTutorial()">🎬 شرح التثبيت بالصوت</button>
       </div>
       <h1 data-i18n="storeTitle">الدخاخني ستور</h1>
       <p class="sub-glow" data-i18n="loginSubGlow">بوابة الإدارة المالية الذكية • سجل الدخول للمتابعة</p>
@@ -2470,6 +2488,46 @@ window.addEventListener("appinstalled", function() {
   document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
   showSyncToast("✅ تم تثبيت تطبيق الدخاخني ستور بنجاح!");
 });
+    // =========================================================================
+// 🎬 برمجة فيديو شرح التثبيت بالصوت
+// =========================================================================
+function openInstallTutorial() {
+  const modal = document.getElementById("installTutorialModal");
+  const vid = document.getElementById("installGuideVideo");
+  if (!modal || !vid) return;
+  modal.hidden = false;
+  vid.currentTime = 0;
+  vid.muted = false;
+  vid.play().catch(function() {
+    // في حال منع المتصفح الصوت التلقائي، يبدأ مكتوماً حتى يضغط زر الصوت
+    vid.muted = true;
+    vid.play().catch(function() {});
+  });
+}
+
+function unmuteAndPlayGuide() {
+  const vid = document.getElementById("installGuideVideo");
+  if (!vid) return;
+  vid.muted = false;
+  vid.play();
+}
+
+function closeInstallTutorial() {
+  const modal = document.getElementById("installTutorialModal");
+  const vid = document.getElementById("installGuideVideo");
+  if (vid) vid.pause();
+  if (modal) modal.hidden = true;
+  localStorage.setItem("dakhakhni-seen-install-guide", "1");
+}
+
+// إظهار شرح التثبيت تلقائياً بعد انتهاء البرومو الافتتاحي لأول مرة فقط
+const origEnterSystemNow = window.enterSystemNow;
+window.enterSystemNow = function() {
+  origEnterSystemNow();
+  if (!currentUser && !isStandalone && !localStorage.getItem("dakhakhni-seen-install-guide")) {
+    setTimeout(openInstallTutorial, 400);
+  }
+};
   </script>
 </body>
 </html>
