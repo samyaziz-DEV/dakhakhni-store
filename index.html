@@ -1050,7 +1050,7 @@
       active: true,
       version: "v2.0",
       title: "✨ تم إطلاق التحديث الجديد بنجاح",
-      message: "تم الانتهاء من تطوير وتحديث النظام بالكامل بتصميم أسرع وأكثر سلاسة، نتمنى أن ينال إعجابكم تقدر تحمل التطبيق علي جهاز الكمبيوتر او اللابتوب اتبع الفيديو الموضح في البدايه للتثبيت !”
+      message: "تم الانتهاء من تطوير وتحديث النظام بالكامل بتصميم أسرع وأكثر سلاسة، نتمنى أن ينال إعجابكم. تقدر تحمل التطبيق على جهاز الكمبيوتر أو الموبايل باتباع الفيديو الموضح في البداية للتثبيت!"
     };
     
     function initUpdateBanner() {
@@ -2519,12 +2519,12 @@ function closeInstallTutorial() {
   if (modal) modal.hidden = true;
   localStorage.setItem("dakhakhni-seen-install-guide", "1");
 }
-
 // إظهار شرح التثبيت تلقائياً بعد انتهاء البرومو الافتتاحي لأول مرة فقط
 const origEnterSystemNow = window.enterSystemNow;
 window.enterSystemNow = function() {
   origEnterSystemNow();
-  if (!currentUser && !isStandalone && !localStorage.getItem("dakhakhni-seen-install-guide")) {
+  const runningAsApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (!currentUser && !runningAsApp && !localStorage.getItem("dakhakhni-seen-install-guide")) {
     setTimeout(openInstallTutorial, 400);
   }
 };
