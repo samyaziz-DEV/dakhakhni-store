@@ -127,7 +127,7 @@
       --shadow-hover: 0 28px 58px rgba(0, 0, 0, 0.78), 0 0 28px rgba(168, 85, 247, 0.3);
     }
 
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; color: var(--text);
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
@@ -189,20 +189,19 @@
     .hover-glow > * { position: relative; z-index: 1; }
 
     .install-app-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
-    }
-
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+}
     .sync-btn {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(6, 182, 212, 0.16));
       backdrop-filter: blur(12px);
@@ -329,7 +328,6 @@
     .nav-btn:hover { background: var(--sidebar-hover); border-color: rgba(6, 182, 212, 0.35); box-shadow: 0 6px 18px rgba(6, 182, 212, 0.18); transform: translateX(-3px); }
     html[dir="ltr"] .nav-btn:hover { transform: translateX(3px); }
     .nav-btn.active { background: linear-gradient(135deg, var(--blue), var(--accent-2)); color: #ffffff; border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
-    .nav-btn[hidden] { display: none !important; }
     .nav-badge { padding: 2px 8px; border-radius: 12px; font-size: 11px; background: rgba(255,255,255,0.18); color: #ffffff; }
     .side-footer { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 12px; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
 
@@ -588,7 +586,7 @@
       </form>
       <div class="dev-glass-badge" style="flex-direction:column; gap:3px; padding:9px 22px; border-radius:20px;">
         <span>✨ Powered by <strong>Samy Aziz</strong></span>
-        <span style="font-size:10px; letter-spacing:1.2px; color:#67e8f9; opacity:0.95;">VERSION V10.1</span>
+        <span style="font-size:10px; letter-spacing:1.2px; color:#67e8f9; opacity:0.95;">VERSION V10.2</span>
       </div>
     </div>
   </div>
@@ -663,10 +661,6 @@
 
         <div class="nav-group-label">الإدارة والإعدادات</div>
         <nav class="side-nav">
-          <button type="button" class="nav-btn dev-only" data-view="viewSubscriptions" hidden>
-            <span>💎 الاشتراكات والفواتير</span>
-            <span class="nav-badge" id="navSubsAlertBadge" style="background:var(--red); display:none;">0</span>
-          </button>
           <button type="button" class="nav-btn" data-view="viewUsers"><span>👥 المستخدمين والأدوار</span></button>
           <button type="button" class="nav-btn" data-view="viewTrash"><span>🗑️ سلة المحذوفات</span><span class="nav-badge" id="navTrashBadge">0</span></button>
           <button type="button" class="nav-btn" data-view="viewAppearance"><span>🎨 الألوان والتصميم</span></button>
@@ -982,58 +976,6 @@
           </section>
         </div>
 
-        <!-- قسم الاشتراكات والفواتير (حصري ليوزر المبرمج) -->
-        <div id="viewSubscriptions" class="view-section dev-only" hidden>
-          <section class="panel no-print hover-glow">
-            <div class="panel-heading">
-              <h2>💎 إضافة اشتراك / فاتورة عميل جديدة</h2>
-              <span class="hint">يظهر لك فقط عند الدخول بباسورد المبرمج</span>
-            </div>
-            <form id="subForm">
-              <input type="hidden" id="subEditId">
-              <div class="form-grid">
-                <label><span>اسم العميل *</span><input type="text" id="subCustName" required placeholder="مثال: كافيه / محل ..."></label>
-                <label><span>رقم الموبايل (واتساب) *</span><input type="tel" id="subPhone" required placeholder="01xxxxxxxxx"></label>
-                <label><span>نوع الاشتراك / الباقة *</span><input type="text" id="subPlan" required placeholder="مثال: اشتراك سيستم شهري / سنوي"></label>
-                <label><span>تاريخ بداية الاشتراك *</span><input type="date" id="subStartDate" required></label>
-                <label>
-                  <span>مدة الاشتراك (بالأيام) *</span>
-                  <input type="number" id="subDuration" min="1" value="30" required placeholder="30 لشهر / 365 لسنة">
-                </label>
-                <label><span>قيمة الفاتورة (ج.م) *</span><input type="number" id="subAmount" min="0" step="0.01" required placeholder="0.00"></label>
-                <label style="grid-column: 1 / -1;"><span>ملاحظات إضافية (اختياري)</span><input type="text" id="subNotes" placeholder="تفاصيل الباقة أو الدفع..."></label>
-              </div>
-              <div style="display:flex; gap:10px; margin-top:16px;">
-                <button type="submit" class="primary" id="subSubmitBtn">💾 حفظ الاشتراك والفاتورة</button>
-                <button type="button" class="secondary" id="subCancelBtn" style="display:none;" onclick="resetSubForm()">✖️ إلغاء التعديل</button>
-              </div>
-            </form>
-          </section>
-
-          <section class="panel hover-glow">
-            <div class="panel-heading">
-              <h2>📋 سجل الاشتراكات والفواتير</h2>
-              <span class="hint" id="subsSummaryHint">0 اشتراك</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>رقم الفاتورة</th>
-                    <th>العميل والموبايل</th>
-                    <th>الباقة / الاشتراك</th>
-                    <th>البداية ➔ الانتهاء</th>
-                    <th>المتبقي والحالة</th>
-                    <th>المبلغ</th>
-                    <th class="no-print">إجراءات (واتساب / طباعة)</th>
-                  </tr>
-                </thead>
-                <tbody id="subscriptionsTableBody"></tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-
         <div id="viewUsers" class="view-section" hidden>
           <section class="panel hover-glow">
             <div class="panel-heading"><h2 data-i18n="usersMgmtTitle" data-emoji="👥">إدارة المستخدمين والصلاحيات</h2></div>
@@ -1090,7 +1032,7 @@
       active: true,
       version: "v2.0",
       title: "✨ تم إطلاق التحديث الجديد بنجاح",
-      message: "تم الانتهاء من تطوير وتحديث النظام بالكامل بتصميم أسرع وأكثر سلاسة، نتمنى أن ينال إعجابكم تقدر تحمل التطبيق علي جهاز الكمبيوتر او اللابتوب اتبع الفيديو الموضح في البدايه للتثبيت!"
+      message: "تم الانتهاء من تطوير وتحديث النظام بالكامل بتصميم أسرع وأكثر سلاسة، نتمنى أن ينال إعجابكم تقدر تحمل التطبيق علي جهاز الكمبيوتر او اللابتوب اتبع الفيديو الموضح في البدايه للتثبيت !”
     };
     
     function initUpdateBanner() {
@@ -1343,14 +1285,13 @@
     let entries = [];
     let users = [{ username: "باسم الدخاخني المالك", pass: "123", role: "admin", branches: ["الكل"], reports: true }];
     let balancesHistory = [];
-    let subscriptions = [];
     let editingId = null;
     let editingUserIndex = null;
     let currentLang = localStorage.getItem("dakhakhni-lang") || "ar";
     let dataLoaded = false;
 
     function postToSheet(payload) {
-      if (currentUser && currentUser.isDev && payload.action !== "syncSubscription") {
+      if (currentUser && currentUser.isDev) {
         return Promise.resolve({ ok: true, devSimulated: true });
       }
       return fetch(SHEET_URL, {
@@ -1482,13 +1423,11 @@
         if (data.users && data.users.length) users = data.users;
         if (data.transactions) entries = data.transactions.slice().reverse();
         if (data.balances) balancesHistory = data.balances;
-        if (data.subscriptions) subscriptions = data.subscriptions;
 
         populateLoginUsersDropdown();
         if (currentUser && currentUser.role === "admin") {
           document.getElementById("headerDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
           renderAll();
-          if (currentUser.isDev) renderSubscriptions();
         }
         if (isManual) {
           showSyncToast(currentLang === "ar" ? "✅ تم سحب أحدث البيانات من الشيت بنجاح!" : "✅ Data synced from Google Sheet!");
@@ -1610,7 +1549,7 @@
         sessionStorage.setItem("dakhakhni-currentUser", JSON.stringify(currentUser));
         document.getElementById("loginScreen").hidden = true;
         startAdminApp();
-        showSyncToast("🛠️ تم الدخول بوضع المطور (قسم الاشتراكات مفعّل)");
+        showSyncToast("🛠️ تم الدخول بوضع المطور التجريبي (لن يتم حفظ أي تعديل في الشيت)");
         return;
       }
 
@@ -1655,7 +1594,6 @@
       document.getElementById("loginUsername").required = true;
       document.getElementById("cashierCloseForm").reset();
       document.getElementById("cashierExpensesList").innerHTML = "";
-      document.querySelectorAll(".dev-only").forEach(function(el) { el.hidden = true; });
       populateLoginUsersDropdown();
       document.getElementById("loginScreen").hidden = false;
     }
@@ -1750,15 +1688,6 @@
       document.getElementById("cashierPanel").hidden = true;
       document.querySelectorAll(".admin-only").forEach(function(el) { el.style.display = ""; });
       document.querySelectorAll(".cashier-only").forEach(function(el) { el.style.display = "none"; });
-
-      document.querySelectorAll(".dev-only").forEach(function(el) {
-        if (el.classList.contains("nav-btn")) el.hidden = !currentUser.isDev;
-      });
-      if (currentUser.isDev) {
-        document.getElementById("subStartDate").value = todayString();
-        renderSubscriptions();
-      }
-
       document.getElementById("userSubtitle").textContent = currentUser.isDev ? "🛠️ وضع المطور (وهمي - بدون شيت)" : currentUser.username;
       document.getElementById("headerDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
 
@@ -1986,7 +1915,6 @@
       renderActivityLogs();
       renderUsers();
       renderTrashTable(deletedItems);
-      if (currentUser.isDev) renderSubscriptions();
     }
 
     function renderBranchesReport(confirmedList) {
@@ -2497,252 +2425,51 @@
     if (savedColor) root.style.setProperty("--page-color", savedColor);
     document.getElementById("date").value = todayString();
     renderStyleChips();
-
     // =========================================================================
-    // 💎 برمجة قسم الاشتراكات والفواتير (حصري ليوزر المبرمج)
-    // =========================================================================
-    function calcEndDate(startStr, days) {
-      const parts = String(startStr || todayString()).split("-");
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      d.setDate(d.getDate() + (Number(days) || 30));
-      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    }
+// 📲 برمجة زر تثبيت التطبيق (PWA Install Prompt)
+// =========================================================================
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function() {});
+}
 
-    function getDaysRemaining(endStr) {
-      const today = new Date(todayString() + "T00:00:00");
-      const end = new Date(endStr + "T00:00:00");
-      return Math.ceil((end - today) / (1000 * 60 * 60 * 24));
-    }
+let deferredInstallPrompt = null;
+const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
 
-    function renderSubscriptions() {
-      if (!currentUser || !currentUser.isDev) return;
-      const tbody = document.getElementById("subscriptionsTableBody");
-      const alertBadge = document.getElementById("navSubsAlertBadge");
-      if (!tbody) return;
+// إظهار الزر على الآيفون إذا لم يكن مثبتاً بالفعل
+if (isIosDevice && !isStandalone) {
+  document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+    btn.hidden = false;
+  });
+}
 
-      const activeSubs = subscriptions.filter(function(s) { return s.status !== "deleted"; });
-      let expiringCount = 0;
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+    btn.hidden = false;
+  });
+});
 
-      tbody.innerHTML = activeSubs.map(function(s) {
-        const endDate = s.endDate || calcEndDate(s.startDate, s.durationDays);
-        const daysLeft = getDaysRemaining(endDate);
-        let statusBadge = "";
-        let rowClass = "";
-
-        if (daysLeft < 0) {
-          expiringCount++;
-          rowClass = "row-deleted";
-          statusBadge = '<span class="status-badge badge-deleted">🔴 منتهي منذ ' + Math.abs(daysLeft) + ' يوم</span>';
-        } else if (daysLeft <= 7) {
-          expiringCount++;
-          rowClass = "row-pending";
-          statusBadge = '<span class="status-badge badge-pending">⚠️ ينتهي خلال ' + daysLeft + ' يوم</span>';
-        } else {
-          rowClass = "row-confirmed";
-          statusBadge = '<span class="status-badge badge-confirmed">🟢 ساري (' + daysLeft + ' يوم)</span>';
-        }
-
-        return '<tr class="' + rowClass + '">' +
-          '<td><span class="tx-id-badge">' + shortTxId(s.id) + '</span></td>' +
-          '<td><strong>' + s.customerName + '</strong><br><small style="color:var(--muted); direction:ltr; display:inline-block;">📱 ' + s.phone + '</small></td>' +
-          '<td><strong>' + s.plan + '</strong>' + (s.notes ? '<br><small style="color:var(--muted);">' + s.notes + '</small>' : '') + '</td>' +
-          '<td>📅 ' + s.startDate + '<br>🏁 <strong>' + endDate + '</strong> (' + s.durationDays + ' يوم)</td>' +
-          '<td>' + statusBadge + '</td>' +
-          '<td><strong>' + money(s.amount) + '</strong></td>' +
-          '<td class="no-print" style="white-space:nowrap;">' +
-            '<button type="button" class="confirm-btn" title="إرسال واتساب" onclick="sendSubWhatsApp(\'' + s.id + '\')">📲 واتساب</button>' +
-            '<button type="button" class="edit" title="طباعة الفاتورة" onclick="printSubInvoice(\'' + s.id + '\')">🖨️ طباعة</button>' +
-            '<button type="button" class="edit" onclick="editSub(\'' + s.id + '\')">✏️</button>' +
-            '<button type="button" class="delete" onclick="deleteSub(\'' + s.id + '\')">🗑️</button>' +
-          '</td>' +
-        '</tr>';
-      }).join("") || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد اشتراكات مسجلة بعد.</td></tr>';
-
-      document.getElementById("subsSummaryHint").textContent = activeSubs.length + " اشتراك";
-      if (alertBadge) {
-        alertBadge.style.display = expiringCount > 0 ? "" : "none";
-        alertBadge.textContent = expiringCount;
+document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+  btn.addEventListener("click", async function() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
       }
+      deferredInstallPrompt = null;
+    } else if (isIosDevice) {
+      alert("📲 لتثبيت التطبيق على الآيفون:\n1. اضغط على زر المشاركة (Share ⬆️) في أسفل المتصفح.\n2. اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen).");
     }
+  });
+});
 
-    document.getElementById("subForm").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      if (!currentUser || !currentUser.isDev) return;
-
-      const btn = document.getElementById("subSubmitBtn");
-      btn.disabled = true;
-      const editId = document.getElementById("subEditId").value;
-      const startDate = document.getElementById("subStartDate").value;
-      const durationDays = Number(document.getElementById("subDuration").value) || 30;
-      const endDate = calcEndDate(startDate, durationDays);
-
-      const item = {
-        id: editId || ("INV_" + Date.now()),
-        customerName: document.getElementById("subCustName").value.trim(),
-        phone: document.getElementById("subPhone").value.trim(),
-        plan: document.getElementById("subPlan").value.trim(),
-        startDate: startDate,
-        durationDays: durationDays,
-        endDate: endDate,
-        amount: parseCleanAmount(document.getElementById("subAmount").value),
-        notes: document.getElementById("subNotes").value.trim(),
-        status: "active"
-      };
-
-      const idx = subscriptions.findIndex(function(x) { return String(x.id) === String(item.id); });
-      if (idx !== -1) subscriptions[idx] = item;
-      else subscriptions.unshift(item);
-
-      renderSubscriptions();
-      resetSubForm();
-      showSyncToast("⏳ جارٍ حفظ الفاتورة في الشيت...");
-
-      try {
-        await postToSheet({ action: "syncSubscription", item: item });
-        showSyncToast("✅ تم حفظ الاشتراك والفاتورة بنجاح!");
-      } catch (err) {
-        showSyncToast("⚠️ حدث خطأ أثناء المزامنة");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    window.editSub = function(id) {
-      const s = subscriptions.find(function(x) { return String(x.id) === String(id); });
-      if (!s) return;
-      document.getElementById("subEditId").value = s.id;
-      document.getElementById("subCustName").value = s.customerName;
-      document.getElementById("subPhone").value = s.phone;
-      document.getElementById("subPlan").value = s.plan;
-      document.getElementById("subStartDate").value = s.startDate;
-      document.getElementById("subDuration").value = s.durationDays;
-      document.getElementById("subAmount").value = s.amount;
-      document.getElementById("subNotes").value = s.notes || "";
-      document.getElementById("subSubmitBtn").textContent = "💾 حفظ التعديل";
-      document.getElementById("subCancelBtn").style.display = "";
-      document.getElementById("viewSubscriptions").scrollIntoView({ behavior: "smooth" });
-    };
-
-    window.resetSubForm = function() {
-      document.getElementById("subForm").reset();
-      document.getElementById("subEditId").value = "";
-      document.getElementById("subStartDate").value = todayString();
-      document.getElementById("subDuration").value = "30";
-      document.getElementById("subSubmitBtn").textContent = "💾 حفظ الاشتراك والفاتورة";
-      document.getElementById("subCancelBtn").style.display = "none";
-    };
-
-    window.deleteSub = async function(id) {
-      if (!confirm("هل تريد حذف هذا الاشتراك نهائياً؟")) return;
-      const s = subscriptions.find(function(x) { return String(x.id) === String(id); });
-      if (!s) return;
-      s.status = "deleted";
-      renderSubscriptions();
-      await postToSheet({ action: "syncSubscription", item: s });
-      showSyncToast("🗑️ تم حذف الاشتراك");
-    };
-
-    window.sendSubWhatsApp = function(id) {
-      const s = subscriptions.find(function(x) { return String(x.id) === String(id); });
-      if (!s) return;
-      const endDate = s.endDate || calcEndDate(s.startDate, s.durationDays);
-      const daysLeft = getDaysRemaining(endDate);
-
-      let phone = String(s.phone || "").replace(/\D/g, "");
-      if (phone.startsWith("01")) phone = "2" + phone;
-
-      const alertLine = daysLeft < 0
-        ? "⚠️ *تنبيه:* انتهت مدة اشتراككم منذ " + Math.abs(daysLeft) + " يوم، يرجى التجديد لاستمرار الخدمة."
-        : daysLeft <= 7
-          ? "⏳ *تنبيه هام:* متبقي على انتهاء اشتراككم *" + daysLeft + " أيام* فقط."
-          : "✅ *حالة الاشتراك:* ساري ونشط.";
-
-      const msg =
-        "🧾 *فاتورة وتفاصيل الاشتراك*\n" +
-        "🔢 *رقم الفاتورة:* " + shortTxId(s.id) + "\n" +
-        "👤 *العميل:* " + s.customerName + "\n" +
-        "💎 *الباقة:* " + s.plan + "\n" +
-        "📅 *تاريخ البداية:* " + s.startDate + "\n" +
-        "🏁 *تاريخ الانتهاء:* " + endDate + " (" + s.durationDays + " يوم)\n" +
-        "💰 *قيمة الفاتورة:* " + money(s.amount) + "\n" +
-        (s.notes ? "📝 *ملاحظات:* " + s.notes + "\n" : "") +
-        "-------------------------\n" +
-        alertLine;
-
-      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
-    };
-
-    window.printSubInvoice = function(id) {
-      const s = subscriptions.find(function(x) { return String(x.id) === String(id); });
-      if (!s) return;
-      const endDate = s.endDate || calcEndDate(s.startDate, s.durationDays);
-      const win = window.open("", "_blank", "width=700,height=800");
-      win.document.write(
-        '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فاتورة ' + shortTxId(s.id) + '</title>' +
-        '<style>body{font-family:Tahoma,Arial,sans-serif;padding:30px;color:#0f172a;} .box{border:2px solid #cbd5e1;border-radius:16px;padding:26px;max-width:560px;margin:auto;} ' +
-        '.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #cbd5e1;padding-bottom:16px;margin-bottom:20px;} ' +
-        '.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px;} ' +
-        '.total{font-size:18px;font-weight:bold;color:#059669;background:#ecfdf5;padding:12px;border-radius:10px;margin-top:16px;display:flex;justify-content:space-between;}</style></head><body>' +
-        '<div class="box">' +
-          '<div class="head"><div><h2 style="margin:0;">🧾 فاتورة اشتراك عميل</h2><small>رقم المرجع: ' + shortTxId(s.id) + '</small></div><div><strong>' + todayString() + '</strong></div></div>' +
-          '<div class="row"><span>اسم العميل:</span><strong>' + s.customerName + '</strong></div>' +
-          '<div class="row"><span>رقم الهاتف:</span><strong dir="ltr">' + s.phone + '</strong></div>' +
-          '<div class="row"><span>الباقة / الخدمة:</span><strong>' + s.plan + '</strong></div>' +
-          '<div class="row"><span>تاريخ البداية:</span><strong>' + s.startDate + '</strong></div>' +
-          '<div class="row"><span>تاريخ الانتهاء:</span><strong>' + endDate + '</strong></div>' +
-          '<div class="row"><span>المدة الإجمالية:</span><strong>' + s.durationDays + ' يوم</strong></div>' +
-          (s.notes ? '<div class="row"><span>ملاحظات:</span><span>' + s.notes + '</span></div>' : '') +
-          '<div class="total"><span>الإجمالي المدفوع:</span><span>' + money(s.amount) + '</span></div>' +
-          '<p style="text-align:center;color:#64748b;font-size:12px;margin-top:24px;">شكراً لتعاملكم معنا • يُرجى التجديد قبل موعد الانتهاء</p>' +
-        '</div><script>window.onload=function(){window.print();};<\/script></body></html>'
-      );
-      win.document.close();
-    };
-
-    // =========================================================================
-    // 📲 برمجة زر تثبيت التطبيق (PWA Install Prompt)
-    // =========================================================================
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(function() {});
-    }
-
-    let deferredInstallPrompt = null;
-    const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-
-    if (isIosDevice && !isStandalone) {
-      document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
-        btn.hidden = false;
-      });
-    }
-
-    window.addEventListener("beforeinstallprompt", function(e) {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
-        btn.hidden = false;
-      });
-    });
-
-    document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
-      btn.addEventListener("click", async function() {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice.outcome === "accepted") {
-            document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
-          }
-          deferredInstallPrompt = null;
-        } else if (isIosDevice) {
-          alert("📲 لتثبيت التطبيق على الآيفون:\n1. اضغط على زر المشاركة (Share ⬆️) في أسفل المتصفح.\n2. اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen).");
-        }
-      });
-    });
-
-    window.addEventListener("appinstalled", function() {
-      document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
-      showSyncToast("✅ تم تثبيت تطبيق الدخاخني ستور بنجاح!");
-    });
+window.addEventListener("appinstalled", function() {
+  document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
+  showSyncToast("✅ تم تثبيت تطبيق الدخاخني ستور بنجاح!");
+});
   </script>
 </body>
 </html>
