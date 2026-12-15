@@ -188,6 +188,20 @@
     .hover-glow:hover::before, .hover-glow:hover::after { opacity: 1; }
     .hover-glow > * { position: relative; z-index: 1; }
 
+    .install-app-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+}
     .sync-btn {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(6, 182, 212, 0.16));
       backdrop-filter: blur(12px);
@@ -548,6 +562,9 @@
     <div class="glass-login-box hover-glow">
       <div class="login-logo-ring"><img src="logo.png?v=2" alt="EL-DKHAKHNY"></div>
       <span class="brand-pill">💎 FINANCIAL PORTAL</span>
+      <div style="margin-bottom:10px;">
+        <button type="button" class="install-app-btn pwa-install-trigger" hidden>📥 تثبيت التطبيق</button>
+      </div>
       <h1 data-i18n="storeTitle">الدخاخني ستور</h1>
       <p class="sub-glow" data-i18n="loginSubGlow">بوابة الإدارة المالية الذكية • سجل الدخول للمتابعة</p>
 
@@ -662,6 +679,7 @@
           <span class="hint" id="headerDateLabel"></span>
         </div>
         <div class="top-tools">
+          <button type="button" class="install-app-btn pwa-install-trigger" hidden>📥 تثبيت التطبيق</button>
           <button type="button" class="sync-btn" id="syncDataBtn">
             <span class="sync-icon">🔄</span>
             <span data-i18n="syncDataBtn">مزامنة البيانات</span>
@@ -1014,7 +1032,7 @@
       active: true,
       version: "v2.0",
       title: "✨ تم إطلاق التحديث الجديد بنجاح",
-      message: "تم الانتهاء من تطوير وتحديث النظام بالكامل بتصميم أسرع وأكثر سلاسة، نتمنى أن ينال إعجابكم تقدر دلوقتي كمان تغير الوان واشكال التطبيق اذهب الي اللوان و التصميم واختار اللي تحبه!"
+      message: "تم الانتهاء من تطوير وتحديث النظام بالكامل بتصميم أسرع وأكثر سلاسة، نتمنى أن ينال إعجابكم تقدر تحمل التطبليق علي جهاز الكمبيوتر او اللابتوب !"
     };
     
     function initUpdateBanner() {
@@ -2407,6 +2425,51 @@
     if (savedColor) root.style.setProperty("--page-color", savedColor);
     document.getElementById("date").value = todayString();
     renderStyleChips();
+    // =========================================================================
+// 📲 برمجة زر تثبيت التطبيق (PWA Install Prompt)
+// =========================================================================
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function() {});
+}
+
+let deferredInstallPrompt = null;
+const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+// إظهار الزر على الآيفون إذا لم يكن مثبتاً بالفعل
+if (isIosDevice && !isStandalone) {
+  document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+    btn.hidden = false;
+  });
+}
+
+window.addEventListener("beforeinstallprompt", function(e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+    btn.hidden = false;
+  });
+});
+
+document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+  btn.addEventListener("click", async function() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
+      }
+      deferredInstallPrompt = null;
+    } else if (isIosDevice) {
+      alert("📲 لتثبيت التطبيق على الآيفون:\n1. اضغط على زر المشاركة (Share ⬆️) في أسفل المتصفح.\n2. اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen).");
+    }
+  });
+});
+
+window.addEventListener("appinstalled", function() {
+  document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
+  showSyncToast("✅ تم تثبيت تطبيق الدخاخني ستور بنجاح!");
+});
   </script>
 </body>
 </html>
