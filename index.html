@@ -189,19 +189,19 @@
     .hover-glow > * { position: relative; z-index: 1; }
 
     .install-app-btn {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 15px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
-}
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
     .sync-btn {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(6, 182, 212, 0.16));
       backdrop-filter: blur(12px);
@@ -711,16 +711,7 @@
             <small style="color:var(--muted);display:block;margin-bottom:6px;" data-i18n="cashDestHint">يُعلّق لحين استلام الإدارة وترحيله إلى: الخزنة الرئيسية - الدخاخني</small>
             <input id="cashierCash" type="number" min="0" step="0.01" placeholder="0.00">
           </div>
-          <div class="cashier-field-card hover-glow">
-            <label for="cashierInstapay" data-i18n="instaTotal" data-emoji="📱">إجمالي إنستا باي (Instapay)</label>
-            <small style="color:var(--muted);display:block;margin-bottom:6px;" data-i18n="instaDestHint">يُعلّق لحين تأكيد الإدارة وترحيله إلى: إنستا باي الأهلي</small>
-            <input id="cashierInstapay" type="number" min="0" step="0.01" placeholder="0.00">
-          </div>
-          <div class="cashier-field-card hover-glow">
-            <label for="cashierVisa" data-i18n="visaTotal" data-emoji="💳">إجمالي فيزا QNB</label>
-            <small style="color:var(--muted);display:block;margin-bottom:6px;" data-i18n="visaDestHint">يُعلّق لحين تأكيد الإدارة وترحيله إلى: فيزا QNB</small>
-            <input id="cashierVisa" type="number" min="0" step="0.01" placeholder="0.00">
-          </div>
+          <div id="cashierDynamicBanksContainer" style="display:flex; flex-direction:column; gap:15px;"></div>
           <div class="expense-section-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <strong style="color:var(--red);" data-i18n="shiftExpensesTitle" data-emoji="🔴">مصاريف الشيفت (إن وجدت)</strong>
@@ -1614,21 +1605,20 @@
       document.getElementById("headerDateLabel").textContent = "👤 " + currentUser.username;
       document.getElementById("cashierShiftInfo").textContent = "🏬 " + currentSession.branch + "   |   ⏱️ #" + currentSession.shift;
       document.getElementById("cashierDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
+
       const allowedBanks = currentUser.allowedBanks || [];
       const hasAll = allowedBanks.indexOf("الكل") !== -1;
-
-      const instaInput = document.getElementById("cashierInstapay");
-      if (instaInput && instaInput.closest(".cashier-field-card")) {
-        const allowInsta = hasAll || allowedBanks.indexOf("إنستا باي الأهلي") !== -1;
-        instaInput.closest(".cashier-field-card").style.display = allowInsta ? "" : "none";
-        if (!allowInsta) instaInput.value = "";
-      }
-
-      const visaInput = document.getElementById("cashierVisa");
-      if (visaInput && visaInput.closest(".cashier-field-card")) {
-        const allowVisa = hasAll || allowedBanks.some(function(bk) { return bk.indexOf("فيزا") !== -1; });
-        visaInput.closest(".cashier-field-card").style.display = allowVisa ? "" : "none";
-        if (!allowVisa) visaInput.value = "";
+      const banksContainer = document.getElementById("cashierDynamicBanksContainer");
+      if (banksContainer) {
+        const userBanks = hasAll ? banks : banks.filter(function(bk) { return allowedBanks.indexOf(bk) !== -1; });
+        banksContainer.innerHTML = userBanks.map(function(bk) {
+          const icon = bk.indexOf("إنستا") !== -1 ? "📱" : "💳";
+          return '<div class="cashier-field-card hover-glow">' +
+            '<label>' + icon + ' إجمالي ' + bk + '</label>' +
+            '<small style="color:var(--muted);display:block;margin-bottom:6px;">يُعلّق لحين تأكيد الإدارة وترحيله إلى: ' + bk + '</small>' +
+            '<input class="cashier-bank-input" data-bank="' + bk + '" type="number" min="0" step="0.01" placeholder="0.00">' +
+          '</div>';
+        }).join("");
       }
     }
 
@@ -1661,9 +1651,13 @@
       e.preventDefault();
       const submitBtn = document.getElementById("cashierSubmitBtn");
       const cashAmt = parseCleanAmount(document.getElementById("cashierCash").value);
-      const instaAmt = parseCleanAmount(document.getElementById("cashierInstapay").value);
-      const visaAmt = parseCleanAmount(document.getElementById("cashierVisa").value);
       const notes = document.getElementById("cashierNotes").value.trim();
+
+      const bankEntries = [];
+      document.querySelectorAll(".cashier-bank-input").forEach(function(inp) {
+        const amt = parseCleanAmount(inp.value);
+        if (amt > 0) bankEntries.push({ bank: inp.dataset.bank, amt: amt });
+      });
 
       const validExpenses = [];
       document.querySelectorAll("#cashierExpensesList .cashier-expense-row").forEach(function(r) {
@@ -1671,7 +1665,7 @@
         if (amt > 0) validExpenses.push({ amt: amt, cat: r.querySelector(".exp-cat").value, dest: r.querySelector(".exp-dest").value.trim() });
       });
 
-      if (cashAmt <= 0 && instaAmt <= 0 && visaAmt <= 0 && !validExpenses.length) {
+      if (cashAmt <= 0 && !bankEntries.length && !validExpenses.length) {
         const cn = document.getElementById("cashierNotice");
         cn.className = "notice error"; cn.textContent = "يرجى إدخال مبلغ واحد على الأقل."; return;
       }
@@ -1682,9 +1676,11 @@
       const itemsToSend = [];
       const baseId = Date.now();
 
-      if (cashAmt > 0) itemsToSend.push({ id: "TR_" + baseId + "_1", type: "income", amount: cashAmt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: DAKH_SAFE, category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - كاش", status: "pending" });
-      if (instaAmt > 0) itemsToSend.push({ id: "TR_" + baseId + "_2", type: "income", amount: instaAmt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: "إنستا باي الأهلي", category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - إنستا باي", status: "pending" });
-      if (visaAmt > 0) itemsToSend.push({ id: "TR_" + baseId + "_3", type: "income", amount: visaAmt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: "فيزا QNB", category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - فيزا QNB", status: "pending" });
+      if (cashAmt > 0) itemsToSend.push({ id: "TR_" + baseId + "_CASH", type: "income", amount: cashAmt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: DAKH_SAFE, category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - كاش", status: "pending" });
+
+      bankEntries.forEach(function(be, idx) {
+        itemsToSend.push({ id: "TR_" + baseId + "_BK_" + (idx + 1), type: "income", amount: be.amt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: be.bank, category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - " + be.bank, status: "pending" });
+      });
 
       validExpenses.forEach(function(exp, idx) {
         const destText = exp.dest ? (exp.dest + " — ") : "";
@@ -2467,51 +2463,51 @@
     if (savedColor) root.style.setProperty("--page-color", savedColor);
     document.getElementById("date").value = todayString();
     renderStyleChips();
+
     // =========================================================================
-// 📲 برمجة زر تثبيت التطبيق (PWA Install Prompt)
-// =========================================================================
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(function() {});
-}
-
-let deferredInstallPrompt = null;
-const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
-const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-
-// إظهار الزر على الآيفون إذا لم يكن مثبتاً بالفعل
-if (isIosDevice && !isStandalone) {
-  document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
-    btn.hidden = false;
-  });
-}
-
-window.addEventListener("beforeinstallprompt", function(e) {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
-    btn.hidden = false;
-  });
-});
-
-document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
-  btn.addEventListener("click", async function() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice.outcome === "accepted") {
-        document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
-      }
-      deferredInstallPrompt = null;
-    } else if (isIosDevice) {
-      alert("📲 لتثبيت التطبيق على الآيفون:\n1. اضغط على زر المشاركة (Share ⬆️) في أسفل المتصفح.\n2. اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen).");
+    // 📲 برمجة زر تثبيت التطبيق (PWA Install Prompt)
+    // =========================================================================
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(function() {});
     }
-  });
-});
 
-window.addEventListener("appinstalled", function() {
-  document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
-  showSyncToast("✅ تم تثبيت تطبيق الدخاخني ستور بنجاح!");
-});
+    let deferredInstallPrompt = null;
+    const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+
+    if (isIosDevice && !isStandalone) {
+      document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+        btn.hidden = false;
+      });
+    }
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+        btn.hidden = false;
+      });
+    });
+
+    document.querySelectorAll(".pwa-install-trigger").forEach(function(btn) {
+      btn.addEventListener("click", async function() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice.outcome === "accepted") {
+            document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
+          }
+          deferredInstallPrompt = null;
+        } else if (isIosDevice) {
+          alert("📲 لتثبيت التطبيق على الآيفون:\n1. اضغط على زر المشاركة (Share ⬆️) في أسفل المتصفح.\n2. اختر (إضافة إلى الشاشة الرئيسية / Add to Home Screen).");
+        }
+      });
+    });
+
+    window.addEventListener("appinstalled", function() {
+      document.querySelectorAll(".pwa-install-trigger").forEach(function(b) { b.hidden = true; });
+      showSyncToast("✅ تم تثبيت تطبيق الدخاخني ستور بنجاح!");
+    });
   </script>
 </body>
 </html>
