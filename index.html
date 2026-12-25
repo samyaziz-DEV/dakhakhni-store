@@ -631,6 +631,10 @@
           <label data-i18n="allowedBranches">الفروع المسموحة للمستخدم:</label>
           <div class="checkbox-group" id="editRoleBranchesBox"></div>
         </div>
+        <div id="editRoleBanksWrap">
+          <label>💳 الفيز وإنستا باي المسموحة للمستخدم:</label>
+          <div class="checkbox-group" id="editRoleBanksBox"></div>
+        </div>
         <div style="display:flex; gap:10px; justify-content:flex-end;">
           <button type="button" class="secondary" id="closeEditUserModalBtn" data-i18n="cancelBtn">إلغاء</button>
           <button type="submit" class="primary" data-i18n="saveRoleBtn">💾 حفظ الصلاحيات</button>
@@ -1610,6 +1614,22 @@
       document.getElementById("headerDateLabel").textContent = "👤 " + currentUser.username;
       document.getElementById("cashierShiftInfo").textContent = "🏬 " + currentSession.branch + "   |   ⏱️ #" + currentSession.shift;
       document.getElementById("cashierDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
+      const allowedBanks = currentUser.allowedBanks || [];
+      const hasAll = allowedBanks.length === 0 || allowedBanks.indexOf("الكل") !== -1;
+
+      const instaInput = document.getElementById("cashierInstapay");
+      if (instaInput && instaInput.closest(".cashier-field-card")) {
+        const allowInsta = hasAll || allowedBanks.indexOf("إنستا باي الأهلي") !== -1;
+        instaInput.closest(".cashier-field-card").style.display = allowInsta ? "" : "none";
+        if (!allowInsta) instaInput.value = "";
+      }
+
+      const visaInput = document.getElementById("cashierVisa");
+      if (visaInput && visaInput.closest(".cashier-field-card")) {
+        const allowVisa = hasAll || allowedBanks.some(function(bk) { return bk.indexOf("فيزا") !== -1; });
+        visaInput.closest(".cashier-field-card").style.display = allowVisa ? "" : "none";
+        if (!allowVisa) visaInput.value = "";
+      }
     }
 
     document.getElementById("addCashierExpenseBtn").addEventListener("click", function() {
@@ -2363,22 +2383,44 @@
       const u = users[i];
       document.getElementById("editRoleUsername").value = u.username;
       document.getElementById("editRoleSelect").value = u.role || "cashier";
+
       document.getElementById("editRoleBranchesBox").innerHTML = branches.map(function(b) {
         const chk = (u.branches || []).indexOf(b) !== -1 ? "checked" : "";
         return '<label><input type="checkbox" value="' + b + '" ' + chk + '> ' + b + '</label>';
       }).join("");
+
+      const savedBanks = u.allowedBanks;
+      document.getElementById("editRoleBanksBox").innerHTML = banks.map(function(bk) {
+        const chk = (!savedBanks || savedBanks.length === 0 || savedBanks.indexOf("الكل") !== -1 || savedBanks.indexOf(bk) !== -1) ? "checked" : "";
+        return '<label><input type="checkbox" value="' + bk + '" ' + chk + '> ' + bk + '</label>';
+      }).join("");
+
       document.getElementById("editRoleBranchesWrap").style.display = u.role === "admin" ? "none" : "";
+      document.getElementById("editRoleBanksWrap").style.display = u.role === "admin" ? "none" : "";
       document.getElementById("editUserModal").hidden = false;
     };
-    document.getElementById("editRoleSelect").addEventListener("change", function(e) { document.getElementById("editRoleBranchesWrap").style.display = e.target.value === "admin" ? "none" : ""; });
-    document.getElementById("closeEditUserModalBtn").addEventListener("click", function() { document.getElementById("editUserModal").hidden = true; });
+
+    document.getElementById("editRoleSelect").addEventListener("change", function(e) {
+      const isAdmin = e.target.value === "admin";
+      document.getElementById("editRoleBranchesWrap").style.display = isAdmin ? "none" : "";
+      document.getElementById("editRoleBanksWrap").style.display = isAdmin ? "none" : "";
+    });
+
+    document.getElementById("closeEditUserModalBtn").addEventListener("click", function() {
+      document.getElementById("editUserModal").hidden = true;
+    });
+
     document.getElementById("editUserRoleForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const newRole = document.getElementById("editRoleSelect").value;
       const selBranches = [].slice.call(document.querySelectorAll("#editRoleBranchesBox input:checked")).map(function(cb) { return cb.value; });
+      const selBanks = [].slice.call(document.querySelectorAll("#editRoleBanksBox input:checked")).map(function(cb) { return cb.value; });
+
       users[editingUserIndex].role = newRole;
       users[editingUserIndex].branches = newRole === "admin" ? ["الكل"] : selBranches;
+      users[editingUserIndex].allowedBanks = newRole === "admin" ? ["الكل"] : selBanks;
       users[editingUserIndex].reports = newRole === "admin";
+
       document.getElementById("editUserModal").hidden = true;
       renderAll(); populateLoginUsersDropdown();
       postToSheet({ action: "syncUsers", users: users });
