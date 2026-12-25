@@ -1615,7 +1615,7 @@
       document.getElementById("cashierShiftInfo").textContent = "🏬 " + currentSession.branch + "   |   ⏱️ #" + currentSession.shift;
       document.getElementById("cashierDateLabel").textContent = "📅 " + todayString() + " | " + nowTimeString();
       const allowedBanks = currentUser.allowedBanks || [];
-      const hasAll = allowedBanks.length === 0 || allowedBanks.indexOf("الكل") !== -1;
+      const hasAll = allowedBanks.indexOf("الكل") !== -1;
 
       const instaInput = document.getElementById("cashierInstapay");
       if (instaInput && instaInput.closest(".cashier-field-card")) {
