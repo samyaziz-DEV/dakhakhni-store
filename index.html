@@ -1679,9 +1679,36 @@
 
       if (cashAmt > 0) itemsToSend.push({ id: "TR_" + baseId + "_CASH", type: "income", amount: cashAmt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: DAKH_SAFE, category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - كاش", status: "pending" });
 
+      const VISA_FEE_RATE = 0.014; // نسبة خصم مكن الفيز 1.4%
+
       bankEntries.forEach(function(be, idx) {
-        itemsToSend.push({ id: "TR_" + baseId + "_BK_" + (idx + 1), type: "income", amount: be.amt, date: todayWithTime, addedBy: currentUser.username, branch: currentSession.branch, shift: currentSession.shift, account: be.bank, category: "", destination: "", transferFrom: "", transferTo: "", description: baseNote + " - " + be.bank, status: "pending" });
-      });
+        const isVisa = be.bank.indexOf("فيزا") !== -1;
+        let finalAmount = be.amt;
+        let descText = baseNote + " - " + be.bank;
+
+        if (isVisa) {
+          const fee = +(be.amt * VISA_FEE_RATE).toFixed(2);
+          finalAmount = +(be.amt - fee).toFixed(2);
+          descText += " (قبل الخصم: " + be.amt.toFixed(2) + " | عمولة 1.4%: " + fee.toFixed(2) + " | الصافي: " + finalAmount.toFixed(2) + ")";
+        }
+
+        itemsToSend.push({
+          id: "TR_" + baseId + "_BK_" + (idx + 1),
+          type: "income",
+          amount: finalAmount,
+          date: todayWithTime,
+          addedBy: currentUser.username,
+          branch: currentSession.branch,
+          shift: currentSession.shift,
+          account: be.bank,
+          category: "",
+          destination: "",
+          transferFrom: "",
+          transferTo: "",
+          description: descText,
+          status: "pending"
+        });
+      });  
 
       validExpenses.forEach(function(exp, idx) {
         const destText = exp.dest ? (exp.dest + " — ") : "";
